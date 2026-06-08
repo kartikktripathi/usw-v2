@@ -1,0 +1,84 @@
+import React, { useEffect, useRef } from "react";
+import { Outlet, useLocation } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import Lenis from "lenis";
+import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
+
+const MainLayout = () => {
+  const { pathname } = useLocation();
+  const lenisRef = useRef(null);
+
+  // Initialize Lenis smooth scroll engine
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // easeOutExpo
+      smoothWheel: true,
+      wheelMultiplier: 1.0,
+      touchMultiplier: 1.5,
+    });
+
+    lenisRef.current = lenis;
+
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+
+    requestAnimationFrame(raf);
+
+    // Add lenis-smooth class to HTML
+    document.documentElement.classList.add("lenis", "lenis-smooth");
+
+    return () => {
+      lenis.destroy();
+      lenisRef.current = null;
+      document.documentElement.classList.remove("lenis", "lenis-smooth");
+    };
+  }, []);
+
+  // Scroll to top instantly on page change to support smooth entry slide
+  useEffect(() => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname]);
+
+  return (
+    <>
+      <Navbar />
+      
+      <main style={{ flex: 1, overflow: "hidden" }}>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={pathname}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.35, ease: "easeInOut" }}
+          >
+            <Outlet />
+          </motion.div>
+        </AnimatePresence>
+      </main>
+      
+      <Footer />
+
+      {/* Floating WhatsApp Button */}
+      <a
+        href="https://wa.me/917982063116"
+        className="whatsapp-float-btn"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp"
+      >
+        <img src="/whatsapp.svg" alt="WhatsApp" width="28" height="28" />
+      </a>
+    </>
+  );
+};
+
+export default MainLayout;
