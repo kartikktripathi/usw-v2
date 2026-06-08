@@ -1,10 +1,13 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Target, Eye, ShieldCheck, Zap, Heart, Award, ArrowUpRight } from "lucide-react";
+import { Target, Eye, ShieldCheck, Zap, Heart, Award, ArrowUpRight, FileText } from "lucide-react";
 import PageHero from "../components/PageHero";
 import SectionTitle from "../components/SectionTitle";
 import StatsSection from "../components/StatsSection";
 import CTASection from "../components/CTASection";
+import StaggeredGrid from "../components/ui/StaggeredGrid";
+import { aboutCertificatesData } from "../data/aboutCertificates";
+import { brandPartnersData } from "../data/aboutBrands";
 import "./pages.css";
 
 const About = () => {
@@ -84,9 +87,9 @@ const About = () => {
 
             {/* Story Visual Box */}
             <div className="about-story-visual">
-              <img 
-                src="/security.jpeg" 
-                alt="UNISOFTWORLD Security Infrastructure Integration" 
+              <img
+                src="/security.jpeg"
+                alt="UNISOFTWORLD Security Infrastructure Integration"
                 className="about-story-image"
               />
             </div>
@@ -199,6 +202,90 @@ const About = () => {
               );
             })}
           </div>
+        </div>
+      </section>
+
+      {/* Certifications & Registrations Section */}
+      <section className="section-padding certifications-section">
+        <div className="container">
+          <SectionTitle
+            badge="COMPLIANCE"
+            title="Certifications & Registrations"
+            subtitle="Our commitment to quality, compliance, and professional system integration standards."
+          />
+
+          <div className="certificates-grid">
+            {aboutCertificatesData.map((cert) => (
+              <motion.div
+                key={cert.id}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6 }}
+                className="certificate-card"
+              >
+                <div className="certificate-preview-container">
+                  {cert.image ? (
+                    <img src={cert.image} alt={cert.title} className="certificate-img-preview" />
+                  ) : (
+                    <>
+                      <FileText className="certificate-preview-icon" size={48} />
+                      <span className="certificate-preview-text">Certificate Image Placeholder</span>
+                    </>
+                  )}
+                </div>
+                <span className="certificate-subtitle">{cert.subtitle}</span>
+                <h3>{cert.title}</h3>
+                <p>{cert.description}</p>
+                <a
+                  href={cert.image}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-view-certificate"
+                >
+                  View Certificate
+                </a>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Trusted Brand Partners Section */}
+      <section className="section-padding brand-partners-section">
+        <div className="container">
+          <SectionTitle
+            badge="PARTNERS"
+            title="Trusted Brand Partners"
+            subtitle="We install and integrate trusted Made-in-India security and infrastructure products selected for reliability, performance, and long-term support."
+          />
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="india-badge-banner"
+          >
+            <h4>Proudly Supporting Made-in-India Products</h4>
+            <p>
+              UNISOFTWORLD prioritizes Indian-manufactured security and infrastructure products wherever possible, helping clients receive reliable solutions while supporting local innovation and manufacturing.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+          >
+            <StaggeredGrid
+              brandPartners={brandPartnersData}
+              bentoItems={brandPartnersData.slice(0, 3)}
+              centerText="MADE IN INDIA"
+              showFooter={false}
+            />
+          </motion.div>
         </div>
       </section>
 

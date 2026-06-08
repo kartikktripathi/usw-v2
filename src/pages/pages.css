@@ -14,7 +14,8 @@
 }
 
 .link-action-btn {
-  margin-bottom: 4rem; /* Aligns with section title margins */
+  margin-bottom: 4rem;
+  /* Aligns with section title margins */
 }
 
 @media (max-width: 768px) {
@@ -24,6 +25,7 @@
     gap: 16px;
     margin-bottom: 2rem;
   }
+
   .link-action-btn {
     margin-bottom: 1rem;
     width: 100%;
@@ -153,12 +155,10 @@
 .slider-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(9, 14, 26, 0.95) 0%,
-    rgba(9, 14, 26, 0.5) 50%,
-    rgba(9, 14, 26, 0.1) 100%
-  );
+  background: linear-gradient(to top,
+      rgba(9, 14, 26, 0.95) 0%,
+      rgba(9, 14, 26, 0.5) 50%,
+      rgba(9, 14, 26, 0.1) 100%);
   z-index: 2;
 }
 
@@ -784,6 +784,7 @@
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
 @media (max-width: 640px) {
   .support-options-grid {
     grid-template-columns: 1fr;
@@ -963,6 +964,7 @@
     grid-template-columns: 1fr;
     gap: 32px;
   }
+
   .map-iframe-wrapper {
     aspect-ratio: 16/9;
   }
@@ -978,29 +980,36 @@
     gap: 48px;
     text-align: center;
   }
+
   .hero-left {
     display: flex;
     flex-direction: column;
     align-items: center;
   }
+
   .hero-description-text {
     margin-left: auto;
     margin-right: auto;
   }
+
   .hero-actions-container {
     justify-content: center;
   }
+
   .clients-logo-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .about-story-grid {
     grid-template-columns: 1fr;
     gap: 32px;
   }
+
   .mission-vision-grid {
     grid-template-columns: 1fr;
     gap: 24px;
   }
+
   .values-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1010,39 +1019,253 @@
   .hero-main-title {
     font-size: 2.75rem;
   }
+
   .why-choose-grid {
     grid-template-columns: 1fr;
     gap: 20px;
   }
+
   .clients-logo-grid {
     grid-template-columns: 1fr;
   }
+
   .timeline-container::after {
     left: 20px;
   }
+
   .timeline-item {
     width: 100%;
     padding-left: 45px;
     padding-right: 0;
   }
+
   .timeline-item::after {
     left: 12px;
     right: auto;
   }
+
   .timeline-right {
     left: 0;
   }
+
   .timeline-right::after {
     left: 12px;
   }
+
   .values-grid {
     grid-template-columns: 1fr;
   }
+
   .products-controls-bar {
     flex-direction: column;
     align-items: stretch;
   }
+
   .search-input-wrapper {
     max-width: none;
+  }
+}
+
+/* Certifications & Registrations Section */
+.certifications-section {
+  background-color: var(--bg-light);
+}
+
+.certificates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  margin-top: 48px;
+}
+
+.certificate-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-normal);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.certificate-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent-blue);
+}
+
+.certificate-preview-container {
+  width: 100%;
+  aspect-ratio: 1.414;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--bg-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.certificate-preview-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.03) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.certificate-img-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 12px;
+  background: #ffffff;
+  transition: transform var(--transition-normal);
+}
+
+.certificate-card:hover .certificate-img-preview {
+  transform: scale(1.03);
+}
+
+.certificate-preview-icon {
+  margin-bottom: 12px;
+  color: var(--text-light);
+}
+
+.certificate-preview-text {
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.certificate-card h3 {
+  font-size: 1.35rem;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.certificate-card .certificate-subtitle {
+  font-size: 0.9rem;
+  color: var(--accent-blue);
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.certificate-card p {
+  color: var(--text-main);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  flex-grow: 1;
+}
+
+.btn-view-certificate {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all var(--transition-fast);
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  border: 1px solid var(--border-medium);
+  cursor: pointer;
+  text-decoration: none;
+  width: 100%;
+}
+
+.btn-view-certificate:hover {
+  background-color: var(--accent-blue);
+  color: var(--bg-white);
+  border-color: var(--accent-blue);
+}
+
+@media (max-width: 768px) {
+  .certificates-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .certificate-card {
+    padding: 24px;
+  }
+}
+
+/* Trusted Brand Partners Section */
+.brand-partners-section {
+  background-color: var(--bg-white);
+}
+
+.india-badge-banner {
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.03) 0%, rgba(6, 182, 212, 0.03) 100%);
+  border: 1px solid rgba(37, 99, 235, 0.12);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-bottom: 40px;
+  text-align: center;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.india-badge-banner h4 {
+  font-size: 1.1rem;
+  color: var(--accent-blue);
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.india-badge-banner p {
+  color: var(--text-main);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Staggered Grid Responsive Adaptation */
+@media (max-width: 1024px) {
+  .grid--full {
+    grid-template-columns: repeat(4, 1fr) !important;
+    grid-template-rows: auto !important;
+    aspect-ratio: auto !important;
+    gap: 16px !important;
+  }
+  .bento-container {
+    grid-column: span 4 !important;
+    height: 200px !important;
+  }
+  .grid__item {
+    aspect-ratio: 1.2 !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .grid--full {
+    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-rows: auto !important;
+    aspect-ratio: auto !important;
+    gap: 12px !important;
+  }
+  .bento-container {
+    grid-column: span 2 !important;
+    height: 160px !important;
+  }
+  .grid__item {
+    aspect-ratio: 1.1 !important;
   }
 }

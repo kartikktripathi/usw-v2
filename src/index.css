@@ -1,42 +1,56 @@
+@import "tailwindcss/theme";
+@import "tailwindcss/utilities";
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
   /* Colors */
-  --primary-deep: #090e1a;      /* Deep slate/blue background */
-  --primary-navy: #0f172a;      /* Slate 900 for dark mode elements */
-  --secondary-navy: #1e293b;    /* Slate 800 for cards, sections */
-  --accent-blue: #2563eb;       /* Brand Blue - trustworthy, enterprise */
+  --primary-deep: #090e1a;
+  /* Deep slate/blue background */
+  --primary-navy: #0f172a;
+  /* Slate 900 for dark mode elements */
+  --secondary-navy: #1e293b;
+  /* Slate 800 for cards, sections */
+  --accent-blue: #2563eb;
+  /* Brand Blue - trustworthy, enterprise */
   --accent-blue-hover: #1d4ed8;
-  --accent-cyan: #06b6d4;       /* Brand Cyan - modern tech accent */
-  --bg-light: #f8fafc;          /* Slate 50 background */
+  --accent-cyan: #06b6d4;
+  /* Brand Cyan - modern tech accent */
+  --bg-light: #f8fafc;
+  /* Slate 50 background */
   --bg-white: #ffffff;
-  --text-dark: #0f172a;         /* Slate 900 */
-  --text-main: #334155;         /* Slate 700 */
-  --text-muted: #64748b;        /* Slate 500 */
-  --text-light: #94a3b8;        /* Slate 400 */
-  --border-light: #e2e8f0;      /* Slate 200 */
-  --border-medium: #cbd5e1;     /* Slate 300 */
-  
+  --text-dark: #0f172a;
+  /* Slate 900 */
+  --text-main: #334155;
+  /* Slate 700 */
+  --text-muted: #64748b;
+  /* Slate 500 */
+  --text-light: #94a3b8;
+  /* Slate 400 */
+  --border-light: #e2e8f0;
+  /* Slate 200 */
+  --border-medium: #cbd5e1;
+  /* Slate 300 */
+
   /* Fonts */
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  
+
   /* Layout & Spacing */
   --max-width: 1280px;
   --header-height: 80px;
-  
+
   /* Shadows */
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
   --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
   --shadow-glow: 0 0 20px rgba(37, 99, 235, 0.15);
-  
+
   /* Borders */
   --radius-sm: 6px;
   --radius-md: 12px;
   --radius-lg: 18px;
   --radius-full: 9999px;
-  
+
   /* Animations */
   --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -71,7 +85,12 @@ body {
 }
 
 /* Typography */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
   color: var(--text-dark);
   font-weight: 700;
@@ -98,7 +117,7 @@ a {
   text-decoration: none;
 }
 
-.logo-img{
+.logo-img {
   height: 42px;
   width: 210px;
   margin: 0px;
@@ -221,19 +240,27 @@ a {
 }
 
 @media (max-width: 1024px) {
-  .card-grid-3, .card-grid-4 {
+
+  .card-grid-3,
+  .card-grid-4 {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 640px) {
-  .card-grid, .card-grid-3, .card-grid-2, .card-grid-4 {
+
+  .card-grid,
+  .card-grid-3,
+  .card-grid-2,
+  .card-grid-4 {
     grid-template-columns: 1fr;
     gap: 24px;
   }
+
   h1 {
     font-size: 2.25rem;
   }
+
   h2 {
     font-size: 1.75rem;
   }
@@ -315,7 +342,7 @@ a {
   position: absolute;
   inset: 0;
   opacity: 0.12;
-  background-image: 
+  background-image:
     linear-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.15) 1px, transparent 1px);
   background-size: 20px 20px;
@@ -382,8 +409,15 @@ a {
 
 /* Animations Helpers */
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
 }
 
 .float-animation {
@@ -417,11 +451,13 @@ a {
 }
 
 html {
-  scrollbar-width: none; /* For Firefox */
+  scrollbar-width: none;
+  /* For Firefox */
 }
 
 /* Lenis Smooth Scrolling styles */
-html.lenis, html.lenis body {
+html.lenis,
+html.lenis body {
   height: auto;
 }
 
@@ -490,4 +526,3 @@ html.lenis, html.lenis body {
   background-color: var(--primary-color);
   box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4), var(--shadow-lg);
 }
-
