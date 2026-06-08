@@ -441,11 +441,18 @@ html.lenis, html.lenis body {
   pointer-events: none;
 }
 
-/* Floating WhatsApp Button */
-.whatsapp-float-btn {
+/* Floating Buttons Container */
+.floating-buttons-container {
   position: fixed;
   bottom: 24px;
   right: 24px;
+  display: flex;
+  gap: 16px;
+  z-index: 999;
+}
+
+/* Floating WhatsApp Button */
+.whatsapp-float-btn {
   width: 56px;
   height: 56px;
   background-color: #008a20;
@@ -455,7 +462,6 @@ html.lenis, html.lenis body {
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 12px rgba(22, 130, 62, 0.3), var(--shadow-lg);
-  z-index: 999;
   transition: all var(--transition-normal);
 }
 
@@ -463,5 +469,25 @@ html.lenis, html.lenis body {
   transform: translateY(-4px) scale(1.05);
   background-color: #0c3c1f;
   box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4), var(--shadow-lg);
+}
+
+/* Floating Phone Button */
+.phone-float-btn {
+  width: 56px;
+  height: 56px;
+  background-color: var(--accent-blue);
+  color: #ffffff;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3), var(--shadow-lg);
+  transition: all var(--transition-normal);
+}
+
+.phone-float-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  background-color: var(--primary-color);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4), var(--shadow-lg);
 }
 

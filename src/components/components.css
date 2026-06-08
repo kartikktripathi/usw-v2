@@ -1568,3 +1568,366 @@
   }
 }
 
+
+
+/* ==========================================================================
+   VENGEANCE UI INSPIRED PROJECT PROPOSAL POPUP
+   ========================================================================== */
+
+.vengeance-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(5, 6, 8, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 20px;
+}
+
+.vengeance-modal-container {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+}
+
+/* Glowing Orbs Behind Modal */
+.vengeance-glow-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.4;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.vengeance-glow-orb-1 {
+  top: -20px;
+  right: -20px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(37,99,235,0.8) 0%, rgba(37,99,235,0) 70%);
+  animation: floatOrb 8s ease-in-out infinite alternate;
+}
+
+.vengeance-glow-orb-2 {
+  bottom: -40px;
+  left: -20px;
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(6,182,212,0.6) 0%, rgba(6,182,212,0) 70%);
+  animation: floatOrb 10s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes floatOrb {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(20px) scale(1.1); }
+}
+
+/* The Modal Card */
+.vengeance-modal {
+  position: relative;
+  background: rgba(10, 11, 15, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  box-shadow: 
+    0 24px 48px rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Internal Glow Border Hover Effect */
+.vengeance-modal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.vengeance-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.03);
+  color: rgba(255,255,255,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+.vengeance-close-btn:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+.vengeance-modal-header {
+  padding: 32px 32px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.vengeance-modal-header h2 {
+  font-family: 'Orbitron', var(--font-heading), sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 8px;
+  background: linear-gradient(90deg, #fff, #a1a1aa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.vengeance-modal-header p {
+  color: #a1a1aa;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.vengeance-modal-body {
+  padding: 24px 32px 32px;
+}
+
+.vengeance-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.vengeance-form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.vengeance-form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.vengeance-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #fff;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  outline: none;
+}
+
+.vengeance-input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.vengeance-input:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.vengeance-input:focus {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.vengeance-select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,0.4)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  color: #a1a1aa;
+}
+
+.vengeance-select option {
+  background: #18181b;
+  color: #fff;
+}
+
+.vengeance-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.vengeance-submit-btn {
+  position: relative;
+  width: 100%;
+  padding: 14px;
+  background: transparent;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  overflow: hidden;
+  margin-top: 8px;
+  transition: transform 0.2s ease;
+}
+
+.vengeance-submit-btn:active {
+  transform: scale(0.98);
+}
+
+.vengeance-submit-btn .btn-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.vengeance-submit-btn .btn-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #2563eb, #06b6d4, #2563eb);
+  background-size: 200% auto;
+  z-index: 1;
+  transition: opacity 0.3s ease;
+  animation: shine 3s linear infinite;
+}
+
+.vengeance-submit-btn:hover .btn-glow {
+  animation: shine 1.5s linear infinite;
+  filter: brightness(1.2);
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.vengeance-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.vengeance-success-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 32px 0;
+}
+
+.vengeance-success-icon {
+  color: #10b981;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.4));
+}
+
+.vengeance-success-card h3 {
+  color: #fff;
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+
+.vengeance-success-card p {
+  color: #a1a1aa;
+  line-height: 1.5;
+}
+
+.vengeance-error-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .vengeance-form-row {
+    flex-direction: column;
+    gap: 16px;
+  }
+  
+  .vengeance-modal-header {
+    padding: 24px 24px 16px;
+  }
+  
+  .vengeance-modal-body {
+    padding: 16px 24px 24px;
+  }
+}
+
+.vengeance-contact-links {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.contact-links-text {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.contact-links-buttons {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.vengeance-contact-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #fff;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.vengeance-contact-btn:hover {
+  transform: translateY(-2px);
+}
+
+.vengeance-contact-btn.phone-btn:hover {
+  background: rgba(37, 99, 235, 0.15);
+  border-color: rgba(37, 99, 235, 0.4);
+  color: #60a5fa;
+}
+
+.vengeance-contact-btn.wa-btn:hover {
+  background: rgba(34, 197, 94, 0.15);
+  border-color: rgba(34, 197, 94, 0.4);
+  color: #4ade80;
+}

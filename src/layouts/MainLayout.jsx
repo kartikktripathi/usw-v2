@@ -1,9 +1,11 @@
 import React, { useEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { Phone } from "lucide-react";
 import Lenis from "lenis";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import ProjectProposalPopup from "../components/ProjectProposalPopup";
 
 const MainLayout = () => {
   const { pathname } = useLocation();
@@ -67,16 +69,30 @@ const MainLayout = () => {
       
       <Footer />
 
-      {/* Floating WhatsApp Button */}
-      <a
-        href="https://wa.me/917982063116"
-        className="whatsapp-float-btn"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp"
-      >
-        <img src="/whatsapp.svg" alt="WhatsApp" width="28" height="28" />
-      </a>
+      <div className="floating-buttons-container">
+        {/* Floating Phone Button */}
+        <a
+          href="tel:+917982063116"
+          className="phone-float-btn"
+          aria-label="Call Us"
+        >
+          <Phone size={24} color="currentColor" />
+        </a>
+
+        {/* Floating WhatsApp Button */}
+        <a
+          href="https://wa.me/917982063116"
+          className="whatsapp-float-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat on WhatsApp"
+        >
+          <img src="/whatsapp.svg" alt="WhatsApp" width="28" height="28" />
+        </a>
+      </div>
+
+      {/* Vengeance UI Project Proposal Popup */}
+      <ProjectProposalPopup />
     </>
   );
 };
