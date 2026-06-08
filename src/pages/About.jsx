@@ -5,9 +5,7 @@ import PageHero from "../components/PageHero";
 import SectionTitle from "../components/SectionTitle";
 import StatsSection from "../components/StatsSection";
 import CTASection from "../components/CTASection";
-import StaggeredGrid from "../components/ui/StaggeredGrid";
 import { aboutCertificatesData } from "../data/aboutCertificates";
-import { brandPartnersData } from "../data/aboutBrands";
 import "./pages.css";
 
 const About = () => {
@@ -273,19 +271,7 @@ const About = () => {
             </p>
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-          >
-            <StaggeredGrid
-              brandPartners={brandPartnersData}
-              bentoItems={brandPartnersData.slice(0, 3)}
-              centerText="MADE IN INDIA"
-              showFooter={false}
-            />
-          </motion.div>
+
         </div>
       </section>
 

@@ -1238,34 +1238,6 @@
 }
 
 /* Staggered Grid Responsive Adaptation */
-@media (max-width: 1024px) {
-  .grid--full {
-    grid-template-columns: repeat(4, 1fr) !important;
-    grid-template-rows: auto !important;
-    aspect-ratio: auto !important;
-    gap: 16px !important;
-  }
-  .bento-container {
-    grid-column: span 4 !important;
-    height: 200px !important;
-  }
-  .grid__item {
-    aspect-ratio: 1.2 !important;
-  }
-}
-
-@media (max-width: 640px) {
-  .grid--full {
-    grid-template-columns: repeat(2, 1fr) !important;
-    grid-template-rows: auto !important;
-    aspect-ratio: auto !important;
-    gap: 12px !important;
-  }
-  .bento-container {
-    grid-column: span 2 !important;
-    height: 160px !important;
-  }
-  .grid__item {
-    aspect-ratio: 1.1 !important;
-  }
+.grid__item {
+  aspect-ratio: 1.6 !important;
 }
