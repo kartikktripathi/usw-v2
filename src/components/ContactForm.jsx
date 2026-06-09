@@ -174,12 +174,11 @@ const ContactForm = () => {
               </div>
 
               <div className="form-group">
-                <label className="form-label" htmlFor="company">Company / Organization *</label>
+                <label className="form-label" htmlFor="company">Company / Organization</label>
                 <input
                   type="text"
                   id="company"
                   name="company"
-                  required
                   value={formData.company}
                   onChange={handleChange}
                   className="form-input"

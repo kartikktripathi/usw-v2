@@ -205,11 +205,10 @@ const ProjectProposalPopup = () => {
                           <input
                             type="text"
                             name="company"
-                            required
                             value={formData.company}
                             onChange={handleChange}
                             className="vengeance-input"
-                            placeholder="Company *"
+                            placeholder="Company"
                           />
                         </div>
                       </div>
