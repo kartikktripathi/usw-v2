@@ -93,8 +93,7 @@ const Footer = () => {
             &copy; {currentYear} UNISOFTWORLD. All Rights Reserved.
           </p>
           <div className="footer-bottom-links">
-            <a href="#privacy">Privacy Policy</a>
-            <a href="#terms">Terms of Service</a>
+            <Link to="/privacy-policy">Privacy Policy</Link>
             <Link to="/contact" className="footer-bottom-cta">
               Get Free Site Survey <ArrowUpRight size={14} />
             </Link>

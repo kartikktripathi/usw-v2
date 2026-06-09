@@ -8,6 +8,7 @@ import Services from "./pages/Services";
 import Projects from "./pages/Projects";
 import Support from "./pages/Support";
 import Contact from "./pages/Contact";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
 import "./App.css";
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
           <Route path="projects" element={<Projects />} />
           <Route path="support" element={<Support />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="privacy-policy" element={<PrivacyPolicy />} />
           {/* Fallback route redirection */}
           <Route path="*" element={<Home />} />
         </Route>
