@@ -1241,3 +1241,7 @@
 .grid__item {
   aspect-ratio: 1.6 !important;
 }
+
+.about-logo-slider-wrapper {
+  margin-top: 40px;
+}

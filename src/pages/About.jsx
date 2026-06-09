@@ -6,6 +6,8 @@ import SectionTitle from "../components/SectionTitle";
 import StatsSection from "../components/StatsSection";
 import CTASection from "../components/CTASection";
 import { aboutCertificatesData } from "../data/aboutCertificates";
+import LogoSlider from "../components/LogoSlider";
+import { brandPartnersData } from "../data/aboutBrands";
 import "./pages.css";
 
 const About = () => {
@@ -270,6 +272,18 @@ const About = () => {
               UNISOFTWORLD prioritizes Indian-manufactured security and infrastructure products wherever possible, helping clients receive reliable solutions while supporting local innovation and manufacturing.
             </p>
           </motion.div>
+
+          <div className="about-logo-slider-wrapper">
+            <LogoSlider
+              logos={brandPartnersData.map((brand) => (
+                <div key={brand.id} className="client-logo-element">
+                  <img src={brand.image} alt={brand.title} className="client-logo-img" />
+                </div>
+              ))}
+              speed={50}
+              pauseOnHover={true}
+            />
+          </div>
 
 
         </div>
