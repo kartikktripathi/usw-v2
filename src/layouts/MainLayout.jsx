@@ -1,11 +1,17 @@
 import React, { useEffect, useRef } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet, useLocation, useOutlet } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Phone } from "lucide-react";
 import Lenis from "lenis";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import ProjectProposalPopup from "../components/ProjectProposalPopup";
+
+const FrozenOutlet = () => {
+  const outlet = useOutlet();
+  const frozenOutlet = useRef(outlet);
+  return frozenOutlet.current;
+};
 
 const MainLayout = () => {
   const { pathname } = useLocation();
@@ -40,14 +46,17 @@ const MainLayout = () => {
     };
   }, []);
 
-  // Scroll to top instantly on page change to support smooth entry slide
-  useEffect(() => {
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
-    } else {
-      window.scrollTo(0, 0);
-    }
-  }, [pathname]);
+  // Define a child component that handles scrolling to top when it mounts (which is after exit completes)
+  const ScrollToTopOnMount = () => {
+    useEffect(() => {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo(0, 0);
+      }
+    }, []);
+    return null;
+  };
 
   return (
     <>
@@ -60,9 +69,10 @@ const MainLayout = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.35, ease: "easeInOut" }}
+            transition={{ duration: 0.3, ease: "easeInOut" }}
           >
-            <Outlet />
+            <ScrollToTopOnMount />
+            <FrozenOutlet />
           </motion.div>
         </AnimatePresence>
       </main>
