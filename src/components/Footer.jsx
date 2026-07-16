@@ -55,10 +55,10 @@ const Footer = () => {
         <div className="footer-links-col">
           <h3>Services</h3>
           <ul>
-            <li><Link to="/services-products">Fiber Splicing</Link></li>
-            <li><Link to="/services-products">Structured Cabling</Link></li>
-            <li><Link to="/services-products">PA & Audio Systems</Link></li>
-            <li><Link to="/services-products">Storage Solutions</Link></li>
+            <li><Link to="/services-products">Security Expansion</Link></li>
+            <li><Link to="/services-products">IT Networking</Link></li>
+            <li><Link to="/services-products">Audio & Video Setup</Link></li>
+            <li><Link to="/services-products">Smart Automation</Link></li>
           </ul>
         </div>
 
