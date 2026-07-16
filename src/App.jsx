@@ -1,10 +1,9 @@
 import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
 import Home from "./pages/Home";
 import About from "./pages/About";
-import Products from "./pages/Products";
-import Services from "./pages/Services";
+import ServicesProducts from "./pages/ServicesProducts";
 import Projects from "./pages/Projects";
 import Support from "./pages/Support";
 import Contact from "./pages/Contact";
@@ -18,8 +17,9 @@ function App() {
         <Route path="/" element={<MainLayout />}>
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
-          <Route path="products" element={<Products />} />
-          <Route path="services" element={<Services />} />
+          <Route path="services-products" element={<ServicesProducts />} />
+          <Route path="products" element={<Navigate to="/services-products" replace />} />
+          <Route path="services" element={<Navigate to="/services-products" replace />} />
           <Route path="projects" element={<Projects />} />
           <Route path="support" element={<Support />} />
           <Route path="contact" element={<Contact />} />

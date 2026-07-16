@@ -203,7 +203,7 @@ const Home = () => {
               subtitle="Explore our advanced range of electronic security and perimeter access hardware, sourced from leading international brands."
               align="left"
             />
-            <Link to="/products" className="btn btn-secondary link-action-btn">
+            <Link to="/services-products#products" className="btn btn-secondary link-action-btn">
               View All Products
               <ArrowRight size={16} />
             </Link>
@@ -227,7 +227,7 @@ const Home = () => {
               subtitle="From local networks to smart boardroom setups, we deliver clean, structured and verified infrastructure services."
               align="left"
             />
-            <Link to="/services" className="btn btn-secondary link-action-btn">
+            <Link to="/services-products" className="btn btn-secondary link-action-btn">
               View All Services
               <ArrowRight size={16} />
             </Link>

@@ -45,20 +45,20 @@ const Footer = () => {
         <div className="footer-links-col">
           <h3>Products</h3>
           <ul>
-            <li><Link to="/products?category=Surveillance">IP Cameras</Link></li>
-            <li><Link to="/products?category=Access Control">Access Readers</Link></li>
-            <li><Link to="/products?category=Entry/Exit Control">Boom Barriers</Link></li>
-            <li><Link to="/products?category=Safety Systems">Fire Protection</Link></li>
+            <li><Link to="/services-products?category=Surveillance#products">IP Cameras</Link></li>
+            <li><Link to="/services-products?category=Access Control#products">Access Readers</Link></li>
+            <li><Link to="/services-products?category=Entry/Exit Control#products">Boom Barriers</Link></li>
+            <li><Link to="/services-products?category=Safety Systems#products">Fire Protection</Link></li>
           </ul>
         </div>
 
         <div className="footer-links-col">
           <h3>Services</h3>
           <ul>
-            <li><Link to="/services">Fiber Splicing</Link></li>
-            <li><Link to="/services">Structured Cabling</Link></li>
-            <li><Link to="/services">PA & Audio Systems</Link></li>
-            <li><Link to="/services">Storage Solutions</Link></li>
+            <li><Link to="/services-products">Fiber Splicing</Link></li>
+            <li><Link to="/services-products">Structured Cabling</Link></li>
+            <li><Link to="/services-products">PA & Audio Systems</Link></li>
+            <li><Link to="/services-products">Storage Solutions</Link></li>
           </ul>
         </div>
 

@@ -13,6 +13,17 @@ const FrozenOutlet = () => {
   return frozenOutlet.current;
 };
 
+const ScrollToTopOnMount = ({ lenisRef }) => {
+  useEffect(() => {
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [lenisRef]);
+  return null;
+};
+
 const MainLayout = () => {
   const { pathname } = useLocation();
   const lenisRef = useRef(null);
@@ -46,18 +57,6 @@ const MainLayout = () => {
     };
   }, []);
 
-  // Define a child component that handles scrolling to top when it mounts (which is after exit completes)
-  const ScrollToTopOnMount = () => {
-    useEffect(() => {
-      if (lenisRef.current) {
-        lenisRef.current.scrollTo(0, { immediate: true });
-      } else {
-        window.scrollTo(0, 0);
-      }
-    }, []);
-    return null;
-  };
-
   return (
     <>
       <Navbar />
@@ -71,7 +70,7 @@ const MainLayout = () => {
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
           >
-            <ScrollToTopOnMount />
+            <ScrollToTopOnMount lenisRef={lenisRef} />
             <FrozenOutlet />
           </motion.div>
         </AnimatePresence>
