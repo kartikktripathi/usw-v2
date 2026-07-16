@@ -523,6 +523,6 @@ html.lenis body {
 
 .phone-float-btn:hover {
   transform: translateY(-4px) scale(1.05);
-  background-color: var(--primary-color);
+  background-color: #000262f2;
   box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4), var(--shadow-lg);
 }
