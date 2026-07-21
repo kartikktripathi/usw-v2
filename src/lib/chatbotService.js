@@ -57,7 +57,7 @@ export async function askUni(chatHistory) {
     console.error("Failed to fetch chat completion from Hugging Face:", error);
     return {
       role: "assistant",
-      content: "I apologize, but I am having trouble connecting to my service at the moment. Please try sending your message again, or reach out to us directly at info@unisoftworld.co.in."
+      content: "I apologize, but I am having trouble connecting to my service at the moment. Please try sending your message again, or reach out to us directly at info@unisoftworld.co.in or connect with us through WhatsApp or a Call/Text at +91 79820 63116."
     };
   }
 }
