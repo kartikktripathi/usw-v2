@@ -1,0 +1,265 @@
+import React, { useState, useRef, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { MessageSquare, X, Send, Bot, RefreshCw, ChevronDown, Sparkles } from "lucide-react";
+import { askUni } from "../lib/chatbotService";
+
+// Helper to render basic markdown and links safely
+const renderMessageContent = (content) => {
+  // Split content into paragraphs
+  const paragraphs = content.split("\n\n");
+  
+  return paragraphs.map((para, pIdx) => {
+    // Check if it's a bulleted list
+    if (para.trim().startsWith("* ") || para.trim().startsWith("- ")) {
+      const items = para.split(/\n[\*\-]\s/);
+      return (
+        <ul key={pIdx} className="chat-message-list">
+          {items.map((item, iIdx) => {
+            const cleanItem = item.replace(/^[\*\-]\s/, "").trim();
+            if (!cleanItem) return null;
+            return (
+              <li 
+                key={iIdx} 
+                className="chat-message-list-item"
+                dangerouslySetInnerHTML={{ __html: formatInlineMarkdown(cleanItem) }} 
+              />
+            );
+          })}
+        </ul>
+      );
+    }
+    
+    // Otherwise render regular paragraph
+    return (
+      <p 
+        key={pIdx} 
+        className="chat-message-paragraph"
+        dangerouslySetInnerHTML={{ __html: formatInlineMarkdown(para) }} 
+      />
+    );
+  });
+};
+
+// Formatter for bold text and standard markdown links
+const formatInlineMarkdown = (text) => {
+  if (!text) return "";
+  let formatted = text
+    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") // **bold**
+    .replace(/\*(.*?)\*/g, "<em>$1</em>") // *italic*
+    .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="chat-link">$1</a>') // [text](url)
+    .replace(/\n/g, "<br/>"); // internal newlines
+  return formatted;
+};
+
+const QUICK_QUESTIONS = [
+  "What services do you offer?",
+  "Do you provide Annual Maintenance Contracts (AMC)?",
+  "Where is your corporate office?",
+  "What security products do you integrate?"
+];
+
+const Chatbot = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [messages, setMessages] = useState([
+    {
+      role: "assistant",
+      content: "Hello! I am **Uni**, your UNISOFTWORLD AI assistant. How can I help you today with our electronic security, IT infrastructure, or corporate AMC services?"
+    }
+  ]);
+  const [inputValue, setInputValue] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const messagesEndRef = useRef(null);
+
+  // Auto scroll to bottom when new messages arrive
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages, isLoading]);
+
+  // Handle sending a message
+  const handleSend = async (textToSend) => {
+    const text = textToSend || inputValue;
+    if (!text.trim() || isLoading) return;
+
+    if (!textToSend) {
+      setInputValue("");
+    }
+
+    const newMessages = [...messages, { role: "user", content: text }];
+    setMessages(newMessages);
+    setIsLoading(true);
+
+    // Call service layer for response (omitting initial assistant greeting from history to save token context)
+    const historyForApi = newMessages.filter(msg => msg.content !== messages[0].content);
+    
+    const botResponse = await askUni(historyForApi);
+
+    setMessages(prev => [...prev, botResponse]);
+    setIsLoading(false);
+  };
+
+  // Reset chat history
+  const handleReset = () => {
+    if (isLoading) return;
+    setMessages([
+      {
+        role: "assistant",
+        content: "Chat reset. I am **Uni**, how can I help you today?"
+      }
+    ]);
+  };
+
+  return (
+    <>
+      {/* Floating Action Button */}
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="uni-chatbot-trigger-btn"
+        aria-label="Ask Uni AI Assistant"
+      >
+        {isOpen ? <ChevronDown size={26} /> : <MessageSquare size={26} />}
+        <span className="uni-btn-pulse"></span>
+      </button>
+
+      {/* Chat Window Panel */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: 30, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 30, scale: 0.95 }}
+            transition={{ type: "spring", damping: 25, stiffness: 350 }}
+            className="uni-chat-window"
+          >
+            {/* Header */}
+            <div className="uni-chat-header">
+              <div className="uni-chat-header-info">
+                <div className="uni-bot-avatar-active">
+                  <Bot size={20} className="uni-bot-avatar-icon" />
+                  <span className="uni-bot-status-dot"></span>
+                </div>
+                <div>
+                  <h3 className="uni-chat-title">Ask Uni</h3>
+                  <p className="uni-chat-subtitle">UNISOFTWORLD Assistant</p>
+                </div>
+              </div>
+              <div className="uni-chat-header-actions">
+                <button
+                  onClick={handleReset}
+                  className="uni-chat-action-btn"
+                  title="Reset Conversation"
+                  disabled={isLoading}
+                >
+                  <RefreshCw size={16} />
+                </button>
+                <button
+                  onClick={() => setIsOpen(false)}
+                  className="uni-chat-action-btn"
+                  title="Close Chat"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+            </div>
+
+            {/* Chat Body & History */}
+            <div className="uni-chat-body">
+              <div className="uni-chat-messages-container">
+                {messages.map((msg, index) => (
+                  <div
+                    key={index}
+                    className={`uni-chat-message-row ${
+                      msg.role === "user" ? "user-row" : "bot-row"
+                    }`}
+                  >
+                    {msg.role !== "user" && (
+                      <div className="uni-chat-msg-avatar">
+                        <Bot size={14} />
+                      </div>
+                    )}
+                    <div className="uni-chat-message-bubble">
+                      {msg.role === "user" ? (
+                        <p>{msg.content}</p>
+                      ) : (
+                        renderMessageContent(msg.content)
+                      )}
+                    </div>
+                  </div>
+                ))}
+                
+                {/* Thinking / Loading indicator */}
+                {isLoading && (
+                  <div className="uni-chat-message-row bot-row">
+                    <div className="uni-chat-msg-avatar">
+                      <Bot size={14} />
+                    </div>
+                    <div className="uni-chat-message-bubble loading-bubble">
+                      <div className="uni-typing-indicator">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+                <div ref={messagesEndRef} />
+              </div>
+
+              {/* Quick Suggestion Chips */}
+              {messages.length === 1 && !isLoading && (
+                <div className="uni-chat-quick-suggestions">
+                  <p className="suggestions-title">
+                    <Sparkles size={12} style={{ marginRight: 4 }} />
+                    Suggested Questions:
+                  </p>
+                  <div className="suggestions-chips-grid">
+                    {QUICK_QUESTIONS.map((q, idx) => (
+                      <button
+                        key={idx}
+                        onClick={() => handleSend(q)}
+                        className="suggestion-chip"
+                      >
+                        {q}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* Message input footer */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                handleSend();
+              }}
+              className="uni-chat-footer"
+            >
+              <input
+                type="text"
+                placeholder="Ask Uni about products, services..."
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
+                disabled={isLoading}
+                className="uni-chat-input"
+              />
+              <button
+                type="submit"
+                disabled={isLoading || !inputValue.trim()}
+                className="uni-chat-send-btn"
+                aria-label="Send message"
+              >
+                <Send size={16} />
+              </button>
+            </form>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+};
+
+export default Chatbot;

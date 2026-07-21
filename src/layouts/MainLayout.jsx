@@ -6,6 +6,7 @@ import Lenis from "lenis";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import ProjectProposalPopup from "../components/ProjectProposalPopup";
+import Chatbot from "../components/Chatbot";
 
 const FrozenOutlet = () => {
   const outlet = useOutlet();
@@ -98,6 +99,9 @@ const MainLayout = () => {
         >
           <img src="/whatsapp.svg" alt="WhatsApp" width="28" height="28" />
         </a>
+
+        {/* Ask Uni Chatbot Trigger and Panel */}
+        <Chatbot />
       </div>
 
       {/* Vengeance UI Project Proposal Popup */}
