@@ -1,10 +1,14 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Briefcase, Network, Award } from "lucide-react";
 import "./components.css";
 
 const ProjectCard = ({ id, name, industry, category, challenge, solution, outcome, imageLabel, clientProfile }) => {
+  // Track if the project image fails to load (404) to render the styled placeholder
+  const [imgError, setImgError] = useState(false);
+  const imgPath = `/projects/${id}.jpg`;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -14,43 +18,65 @@ const ProjectCard = ({ id, name, industry, category, challenge, solution, outcom
       className="project-case-study"
     >
       <div className="project-grid" style={{ display: "grid", gridTemplateColumns: "1.2fr 2fr", minHeight: "350px" }}>
-        {/* Left Side: Visual Representation Only */}
-        <div className="project-visual-side" style={{ position: "relative", width: "100%", height: "100%", minHeight: "350px" }}>
-          {/* Image Placeholder stretching to fill the height */}
-          <div className="image-placeholder project-case-image" style={{ 
-            height: "100%", 
-            width: "100%", 
-            position: "absolute", 
-            top: 0, 
-            left: 0, 
-            display: "flex", 
-            flexDirection: "column", 
-            justifyContent: "center", 
-            alignItems: "center", 
-            borderRadius: "0",
-            border: "none"
-          }}>
-            <div className="project-case-overlay"></div>
-            <Network className="placeholder-icon-outline" size={44} style={{ opacity: 0.25, zIndex: 2, marginBottom: "8px" }} />
-            <span className="image-placeholder-label" style={{ 
-              fontSize: "0.88rem", 
-              padding: "0 16px", 
-              textAlign: "center",
-              fontWeight: "600",
-              color: "#ffffff",
-              zIndex: 2 
-            }}>{imageLabel || "Project Deployment"}</span>
-            <span style={{ fontSize: "0.7rem", color: "rgba(255, 255, 255, 0.4)", zIndex: 2, marginTop: "2px" }}>System Integration Deployment</span>
-            
-            {/* Badges placed absolute overlay on top of image */}
-            <div className="project-meta-badges" style={{ position: "absolute", bottom: "16px", left: "16px", right: "16px", display: "flex", flexWrap: "wrap", gap: "8px", zIndex: 10 }}>
-              <span className="badge badge-accent" style={{ fontSize: "0.68rem", padding: "3px 8px" }}>{category}</span>
-              <span className="project-industry-badge" style={{ fontSize: "0.68rem", padding: "3px 8px" }}>
-                <Briefcase size={10} style={{ marginRight: "4px" }} />
-                {industry}
-              </span>
+        
+        {/* Left Side: Visual Representation or Image Overlay */}
+        <div className="project-visual-side" style={{ position: "relative", width: "100%", height: "100%", minHeight: "350px", overflow: "hidden" }}>
+          {!imgError ? (
+            <div style={{ width: "100%", height: "100%", position: "absolute", top: 0, left: 0 }}>
+              <img 
+                src={imgPath} 
+                alt={name} 
+                onError={() => setImgError(true)} 
+                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+              />
+              <div className="project-case-overlay" style={{ zIndex: 1 }}></div>
+              
+              {/* Badges placed absolute overlay on top of image */}
+              <div className="project-meta-badges" style={{ position: "absolute", bottom: "16px", left: "16px", right: "16px", display: "flex", flexWrap: "wrap", gap: "8px", zIndex: 10 }}>
+                <span className="badge badge-accent" style={{ fontSize: "0.68rem", padding: "3px 8px" }}>{category}</span>
+                <span className="project-industry-badge" style={{ fontSize: "0.68rem", padding: "3px 8px" }}>
+                  <Briefcase size={10} style={{ marginRight: "4px" }} />
+                  {industry}
+                </span>
+              </div>
             </div>
-          </div>
+          ) : (
+            /* Image Placeholder stretching to fill the height */
+            <div className="image-placeholder project-case-image" style={{ 
+              height: "100%", 
+              width: "100%", 
+              position: "absolute", 
+              top: 0, 
+              left: 0, 
+              display: "flex", 
+              flexDirection: "column", 
+              justifyContent: "center", 
+              alignItems: "center", 
+              borderRadius: "0",
+              border: "none"
+            }}>
+              <div className="project-case-overlay"></div>
+              <Network className="placeholder-icon-outline" size={44} style={{ opacity: 0.25, zIndex: 2, marginBottom: "8px" }} />
+              <span className="image-placeholder-label" style={{ 
+                fontSize: "0.88rem", 
+                padding: "0 16px", 
+                textAlign: "center",
+                fontWeight: "600",
+                color: "#ffffff",
+                zIndex: 2 
+              }}>{imageLabel || "Project Deployment"}</span>
+              <span style={{ fontSize: "0.7rem", color: "rgba(255, 255, 255, 0.4)", zIndex: 2, marginTop: "2px" }}>System Integration Deployment</span>
+              
+              {/* Badges placed absolute overlay on top of image */}
+              <div className="project-meta-badges" style={{ position: "absolute", bottom: "16px", left: "16px", right: "16px", display: "flex", flexWrap: "wrap", gap: "8px", zIndex: 10 }}>
+                <span className="badge badge-accent" style={{ fontSize: "0.68rem", padding: "3px 8px" }}>{category}</span>
+                <span className="project-industry-badge" style={{ fontSize: "0.68rem", padding: "3px 8px" }}>
+                  <Briefcase size={10} style={{ marginRight: "4px" }} />
+                  {industry}
+                </span>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Right Side: Case Study Contents & Client Profile */}

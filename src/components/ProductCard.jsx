@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import * as Icons from "lucide-react";
@@ -8,6 +8,10 @@ import "./components.css";
 const ProductCard = ({ id, title, category, description, features = [], imageLabel, iconName }) => {
   // Dynamically resolve icon from lucide-react
   const IconComponent = Icons[iconName] || Icons.Cpu;
+
+  // Track if the product image fails to load (404) to render the styled placeholder
+  const [imgError, setImgError] = useState(false);
+  const imgPath = `/products/${id}.jpg`;
 
   return (
     <motion.div
@@ -22,12 +26,23 @@ const ProductCard = ({ id, title, category, description, features = [], imageLab
         <span className="badge badge-primary">{category}</span>
       </div>
 
-      {/* Image Placeholder */}
-      <div className="image-placeholder product-card-image">
-        <div className="image-placeholder-glow"></div>
-        <ShieldCheck className="placeholder-icon-outline" size={40} />
-        <span className="image-placeholder-label">{imageLabel || "Product Image Placeholder"}</span>
-        <span className="image-placeholder-subtext">Enterprise Security Hardware</span>
+      {/* Image Container with Fallback Render */}
+      <div className="product-card-image" style={{ position: "relative", height: "200px", overflow: "hidden", borderRadius: "0", border: "none" }}>
+        {!imgError ? (
+          <img 
+            src={imgPath} 
+            alt={title} 
+            onError={() => setImgError(true)} 
+            style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+          />
+        ) : (
+          <div className="image-placeholder" style={{ height: "100%", width: "100%", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center" }}>
+            <div className="image-placeholder-glow"></div>
+            <ShieldCheck className="placeholder-icon-outline" size={40} />
+            <span className="image-placeholder-label">{imageLabel || "Product Image"}</span>
+            <span className="image-placeholder-subtext">Enterprise Security Hardware</span>
+          </div>
+        )}
       </div>
 
       {/* Info Section */}
