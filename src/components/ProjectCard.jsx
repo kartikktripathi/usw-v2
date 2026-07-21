@@ -27,15 +27,15 @@ const ProjectCard = ({ id, name, industry, category, challenge, solution, outcom
     >
       <div className="project-grid" style={{ display: "grid", gridTemplateColumns: "1.2fr 2fr", minHeight: "350px" }}>
         
-        {/* Left Side: Visual Representation or Image Overlay */}
-        <div className="project-visual-side" style={{ position: "relative", width: "100%", height: "100%", minHeight: "350px", overflow: "hidden" }}>
+        {/* Left Side: Visual Representation or Image Overlay (objectFit: contain with dark bg to prevent cropping) */}
+        <div className="project-visual-side" style={{ position: "relative", width: "100%", height: "100%", minHeight: "350px", overflow: "hidden", background: "#090e1a" }}>
           {imgPath ? (
             <div style={{ width: "100%", height: "100%", position: "absolute", top: 0, left: 0 }}>
               <img 
                 src={imgPath} 
                 alt={name} 
                 onError={handleImgError} 
-                style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
+                style={{ width: "100%", height: "100%", objectFit: "contain", display: "block", padding: "8px" }}
               />
               <div className="project-case-overlay" style={{ zIndex: 1 }}></div>
               
@@ -61,7 +61,8 @@ const ProjectCard = ({ id, name, industry, category, challenge, solution, outcom
               justifyContent: "center", 
               alignItems: "center", 
               borderRadius: "0",
-              border: "none"
+              border: "none",
+              background: "var(--primary-deep)"
             }}>
               <div className="project-case-overlay"></div>
               <Network className="placeholder-icon-outline" size={44} style={{ opacity: 0.25, zIndex: 2, marginBottom: "8px" }} />
