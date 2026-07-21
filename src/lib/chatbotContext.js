@@ -94,6 +94,7 @@ export function getChatbotSystemPrompt(chatHistory = []) {
   // 1. General Bio & Contact (Always Included - very short)
   contextParts.push(`### COMPANY PROFILE & CONTACT INFO
 UNISOFTWORLD is a professional systems integrator and electronic security infrastructure specialist based in Sector 45, Gurgaon, Haryana, India.
+- Projects Completed: 200+
 - Corporate Office: Sector 45, Gurgaon, Haryana, India
 - Phone & WhatsApp: +91 79820 63116
 - Email: info@unisoftworld.co.in
