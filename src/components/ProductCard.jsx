@@ -9,9 +9,17 @@ const ProductCard = ({ id, title, category, description, features = [], imageLab
   // Dynamically resolve icon from lucide-react
   const IconComponent = Icons[iconName] || Icons.Cpu;
 
-  // Track if the product image fails to load (404) to render the styled placeholder
-  const [imgError, setImgError] = useState(false);
-  const imgPath = `/products/${id}.png`;
+  // Sequentially check multiple extensions to support any format without manual conversions
+  const extensions = ["png", "jpg", "webp", "jpeg"];
+  const [extIndex, setExtIndex] = useState(0);
+
+  const imgPath = extIndex < extensions.length 
+    ? `/products/${id}.${extensions[extIndex]}`
+    : null;
+
+  const handleImgError = () => {
+    setExtIndex(prev => prev + 1);
+  };
 
   return (
     <motion.div
@@ -28,11 +36,11 @@ const ProductCard = ({ id, title, category, description, features = [], imageLab
 
       {/* Image Container with Fallback Render */}
       <div className="product-card-image" style={{ position: "relative", height: "200px", overflow: "hidden", borderRadius: "0", border: "none" }}>
-        {!imgError ? (
+        {imgPath ? (
           <img 
             src={imgPath} 
             alt={title} 
-            onError={() => setImgError(true)} 
+            onError={handleImgError} 
             style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
           />
         ) : (

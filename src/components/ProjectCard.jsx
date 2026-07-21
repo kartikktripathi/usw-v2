@@ -5,9 +5,17 @@ import { Briefcase, Network, Award } from "lucide-react";
 import "./components.css";
 
 const ProjectCard = ({ id, name, industry, category, challenge, solution, outcome, imageLabel, clientProfile }) => {
-  // Track if the project image fails to load (404) to render the styled placeholder
-  const [imgError, setImgError] = useState(false);
-  const imgPath = `/projects/${id}.jpg`;
+  // Sequentially check multiple extensions to support any format without manual conversions
+  const extensions = ["png", "jpg", "webp", "jpeg"];
+  const [extIndex, setExtIndex] = useState(0);
+
+  const imgPath = extIndex < extensions.length 
+    ? `/projects/${id}.${extensions[extIndex]}`
+    : null;
+
+  const handleImgError = () => {
+    setExtIndex(prev => prev + 1);
+  };
 
   return (
     <motion.div
@@ -21,12 +29,12 @@ const ProjectCard = ({ id, name, industry, category, challenge, solution, outcom
         
         {/* Left Side: Visual Representation or Image Overlay */}
         <div className="project-visual-side" style={{ position: "relative", width: "100%", height: "100%", minHeight: "350px", overflow: "hidden" }}>
-          {!imgError ? (
+          {imgPath ? (
             <div style={{ width: "100%", height: "100%", position: "absolute", top: 0, left: 0 }}>
               <img 
                 src={imgPath} 
                 alt={name} 
-                onError={() => setImgError(true)} 
+                onError={handleImgError} 
                 style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }}
               />
               <div className="project-case-overlay" style={{ zIndex: 1 }}></div>
@@ -80,7 +88,7 @@ const ProjectCard = ({ id, name, industry, category, challenge, solution, outcom
         </div>
 
         {/* Right Side: Case Study Contents & Client Profile */}
-        <div className="project-details-side" style={{ padding: "32px", display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+        <div className="project-details-side" style={{ padding: "32px", display: "flex", flexDirection: "column", justifycontent: "space-between" }}>
           <div>
             {/* Clickable title linking to full case study */}
             <h3 className="project-case-title" style={{ fontSize: "1.45rem", marginBottom: "16px" }}>
