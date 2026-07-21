@@ -17,12 +17,16 @@ export async function askUni(chatHistory) {
     };
   }
 
-  const systemPrompt = getChatbotSystemPrompt();
+  // Cap history to the last 6 messages (3 back-and-forth turns) to save tokens
+  const cappedHistory = chatHistory.slice(-6);
 
-  // Combine system prompt with conversation history
+  // Compile prompt context dynamically based on matching keywords in recent history
+  const systemPrompt = getChatbotSystemPrompt(cappedHistory);
+
+  // Combine system prompt with capped conversation history
   const messages = [
     { role: "system", content: systemPrompt },
-    ...chatHistory
+    ...cappedHistory
   ];
 
   try {
