@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ExternalLink, Briefcase, Network, Award } from "lucide-react";
 import "./components.css";
 
-const ProjectCard = ({ name, industry, category, challenge, solution, outcome, imageLabel }) => {
+const ProjectCard = ({ name, industry, category, challenge, solution, outcome, imageLabel, clientProfile }) => {
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -29,6 +29,47 @@ const ProjectCard = ({ name, industry, category, challenge, solution, outcome, i
               {industry}
             </span>
           </div>
+
+          {clientProfile && clientProfile.length > 0 && (
+            <div className="project-client-profile" style={{ 
+              marginTop: "20px", 
+              padding: "16px", 
+              background: "rgba(30, 41, 59, 0.4)", 
+              borderRadius: "12px", 
+              border: "1px solid rgba(255, 255, 255, 0.05)" 
+            }}>
+              <h4 style={{ 
+                fontSize: "0.78rem", 
+                color: "var(--accent-cyan)", 
+                marginBottom: "10px", 
+                textTransform: "uppercase", 
+                letterSpacing: "1.2px",
+                fontWeight: "700"
+              }}>Client Profile</h4>
+              <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "6px" }}>
+                {clientProfile.map((spec, i) => (
+                  <li key={i} style={{ 
+                    fontSize: "0.85rem", 
+                    color: "var(--text-light)", 
+                    display: "flex", 
+                    alignItems: "flex-start", 
+                    gap: "8px",
+                    lineHeight: "1.3"
+                  }}>
+                    <span style={{ 
+                      width: "6px", 
+                      height: "6px", 
+                      borderRadius: "50%", 
+                      background: "var(--accent-cyan)", 
+                      marginTop: "5px",
+                      flexShrink: 0
+                    }}></span>
+                    {spec}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
 
         {/* Right Side: Case Study Contents */}
