@@ -167,7 +167,7 @@ const Chatbot = () => {
 
             {/* Chat Body & History */}
             <div className="uni-chat-body">
-              <div className="uni-chat-messages-container">
+              <div className="uni-chat-messages-container" data-lenis-prevent>
                 {messages.map((msg, index) => (
                   <div
                     key={index}
