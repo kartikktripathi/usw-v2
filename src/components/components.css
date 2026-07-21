@@ -2422,3 +2422,11 @@
     height: 480px;
   }
 }
+
+.project-title-hover {
+  transition: color var(--transition-fast) ease;
+}
+
+.project-title-hover:hover {
+  color: var(--accent-blue) !important;
+}
