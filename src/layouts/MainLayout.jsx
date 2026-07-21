@@ -100,7 +100,7 @@ const MainLayout = () => {
           <img src="/whatsapp.svg" alt="WhatsApp" width="28" height="28" />
         </a>
 
-        {/* Ask Uni Chatbot Trigger and Panel */}
+        {/* Ask APARAJITA Chatbot Trigger and Panel */}
         <Chatbot />
       </div>
 

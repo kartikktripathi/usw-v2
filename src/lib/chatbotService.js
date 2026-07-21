@@ -13,7 +13,7 @@ export async function askUni(chatHistory) {
     console.error("VITE_HF_TOKEN environment variable is not defined.");
     return {
       role: "assistant",
-      content: "I'm sorry, I am currently experiencing configuration issues (API token is missing). Please contact our office at +91 79820 63116 for direct support."
+      content: "I'm sorry, I am currently experiencing configuration issues. Please contact our office at +91 79820 63116 for direct support."
     };
   }
 

@@ -52,7 +52,7 @@ const formatInlineMarkdown = (text) => {
 };
 
 const QUICK_QUESTIONS = [
-  "What services do you offer?",
+  "What services does UNISOFTWORLD offer?",
   "Do you provide Annual Maintenance Contracts (AMC)?",
   "Where is your corporate office?",
   "What security products do you integrate?"
@@ -63,7 +63,7 @@ const Chatbot = () => {
   const [messages, setMessages] = useState([
     {
       role: "assistant",
-      content: "Hello! I am **Uni**, your UNISOFTWORLD AI assistant. How can I help you today with our electronic security, IT infrastructure, or corporate AMC services?"
+      content: "Hello! I am **Aparajita**, your UNISOFTWORLD AI assistant. How can I help you today with our electronic security, IT infrastructure, or corporate AMC services?"
     }
   ]);
   const [inputValue, setInputValue] = useState("");
@@ -107,7 +107,7 @@ const Chatbot = () => {
     setMessages([
       {
         role: "assistant",
-        content: "Chat reset. I am **Uni**, how can I help you today?"
+        content: "Chat reset. I am **Aparajita**, how can I help you today?"
       }
     ]);
   };
@@ -118,7 +118,7 @@ const Chatbot = () => {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="uni-chatbot-trigger-btn"
-        aria-label="Ask Uni AI Assistant"
+        aria-label="Ask Aparajita AI Assistant"
       >
         {isOpen ? <ChevronDown size={26} /> : <MessageSquare size={26} />}
         <span className="uni-btn-pulse"></span>
@@ -142,8 +142,8 @@ const Chatbot = () => {
                   <span className="uni-bot-status-dot"></span>
                 </div>
                 <div>
-                  <h3 className="uni-chat-title">Ask Uni</h3>
-                  <p className="uni-chat-subtitle">UNISOFTWORLD Assistant</p>
+                  <h3 className="uni-chat-title">Ask Aparajita</h3>
+                  <p className="uni-chat-subtitle">UNISOFTWORLD's AI Assistant</p>
                 </div>
               </div>
               <div className="uni-chat-header-actions">
@@ -240,7 +240,7 @@ const Chatbot = () => {
             >
               <input
                 type="text"
-                placeholder="Ask Uni about products, services..."
+                placeholder="Ask Aparajita about products, services..."
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 disabled={isLoading}

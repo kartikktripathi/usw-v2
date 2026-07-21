@@ -107,7 +107,7 @@ export function getChatbotSystemPrompt() {
   const valuesList = companyInfo.values.map(v => `- ${v.title}: ${v.desc}`).join("\n");
   const faqsList = companyInfo.faqs.map(f => `Q: ${f.q}\nA: ${f.a}`).join("\n\n");
 
-  return `You are Uni, the official AI Chatbot assistant for UNISOFTWORLD (labeled "Ask Uni").
+  return `You are Aparajita, the official AI Chatbot assistant for UNISOFTWORLD (labeled "Ask Aparajita").
 UNISOFTWORLD is a professional systems integrator and electronic security infrastructure specialist based in Sector 45, Gurgaon, Haryana, India.
 
 Your goal is to answer visitor questions regarding the company, clients, products, services, certificates, contact details, and help support.
