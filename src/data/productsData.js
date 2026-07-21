@@ -1,10 +1,10 @@
 export const productsData = [
   // 1. Entry Access Control
   {
-    id: "ss-automatic-sliding-gate",
-    title: "Stainless Steel Automatic Sliding Gate (Barrier)",
+    id: "ss-automatic-flap-barrier",
+    title: "Stainless Steel Automatic Flap Barrier",
     category: "Entry Access Control",
-    description: "Heavy-duty stainless steel automatic sliding gate barrier system designed for industrial, commercial, and residential perimeters.",
+    description: "Heavy-duty stainless steel automatic flap barrier system designed for industrial, commercial, and residential perimeters.",
     features: [
       "Heavy-duty rustproof stainless steel frame construction",
       "High-torque motor with intelligent safety obstacle sensors",
@@ -29,8 +29,8 @@ export const productsData = [
     iconName: "ShieldAlert"
   },
   {
-    id: "secureeye-network-ip-controller",
-    title: "Secureeye Network IP Controller",
+    id: "network-ip-controller",
+    title: "Network Access Controller",
     category: "Entry Access Control",
     description: "Professional IP-based access controller for managing user access permissions, door logs, and security groups in real-time.",
     features: [
@@ -55,20 +55,6 @@ export const productsData = [
     ],
     imageLabel: "Alba Urmet Rim Lock",
     iconName: "Lock"
-  },
-  {
-    id: "secureeye-s-200-el-door-lock",
-    title: "Secureeye S 200 EL Door Lock, Key Card",
-    category: "Entry Access Control",
-    description: "Stainless steel electronic rim lock compatible with key cards and numeric codes, ideal for hotels, offices, and apartments.",
-    features: [
-      "Magnetic induction and auto-lock mechanism within 9s",
-      "Strong construction with 1000 kg holding force",
-      "Easy integration with exit buttons and video door phones",
-      "Manual exit rotary knob on the inside lock body"
-    ],
-    imageLabel: "Electronic Rim Lock",
-    iconName: "Key"
   },
 
   // 2. Fire Protection Control

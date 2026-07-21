@@ -11,7 +11,7 @@ const ProductCard = ({ id, title, category, description, features = [], imageLab
 
   // Track if the product image fails to load (404) to render the styled placeholder
   const [imgError, setImgError] = useState(false);
-  const imgPath = `/products/${id}.jpg`;
+  const imgPath = `/products/${id}.png`;
 
   return (
     <motion.div
