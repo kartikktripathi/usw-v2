@@ -69,6 +69,7 @@ const Chatbot = () => {
   const [inputValue, setInputValue] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef(null);
+  const inputRef = useRef(null);
 
   // Auto scroll to bottom when new messages arrive
   const scrollToBottom = () => {
@@ -78,6 +79,16 @@ const Chatbot = () => {
   useEffect(() => {
     scrollToBottom();
   }, [messages, isLoading]);
+
+  // Auto focus input field when window opens or when loading stops
+  useEffect(() => {
+    if (isOpen && !isLoading) {
+      const timer = setTimeout(() => {
+        inputRef.current?.focus();
+      }, 80);
+      return () => clearTimeout(timer);
+    }
+  }, [isOpen, isLoading]);
 
   // Handle sending a message
   const handleSend = async (textToSend) => {
@@ -239,6 +250,7 @@ const Chatbot = () => {
               className="uni-chat-footer"
             >
               <input
+                ref={inputRef}
                 type="text"
                 placeholder="Ask Aparajita about products, services..."
                 value={inputValue}
