@@ -1086,6 +1086,20 @@
 }
 
 /* Responsive Media Queries */
+@media (max-width: 1160px) {
+  .nav-desktop-links {
+    display: none !important;
+  }
+
+  .nav-cta {
+    display: none !important;
+  }
+
+  .mobile-menu-trigger {
+    display: block !important;
+  }
+}
+
 @media (max-width: 1024px) {
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
