@@ -25,10 +25,10 @@ const ProjectCard = ({ id, name, industry, category, challenge, solution, outcom
       transition={{ duration: 0.6 }}
       className="project-case-study"
     >
-      <div className="project-grid" style={{ display: "grid", gridTemplateColumns: "1.2fr 2fr", minHeight: "350px" }}>
+      <div className="project-grid">
         
         {/* Left Side: Visual Representation or Image Overlay (objectFit: contain with dark bg to prevent cropping) */}
-        <div className="project-visual-side" style={{ position: "relative", width: "100%", height: "100%", minHeight: "350px", overflow: "hidden", background: "#090e1a" }}>
+        <div className="project-visual-side">
           {imgPath ? (
             <div style={{ width: "100%", height: "100%", position: "absolute", top: 0, left: 0 }}>
               <img 
@@ -89,7 +89,7 @@ const ProjectCard = ({ id, name, industry, category, challenge, solution, outcom
         </div>
 
         {/* Right Side: Case Study Contents & Client Profile */}
-        <div className="project-details-side" style={{ padding: "32px", display: "flex", flexDirection: "column", justifycontent: "space-between" }}>
+        <div className="project-details-side">
           <div>
             {/* Clickable title linking to full case study */}
             <h3 className="project-case-title" style={{ fontSize: "1.45rem", marginBottom: "16px" }}>
