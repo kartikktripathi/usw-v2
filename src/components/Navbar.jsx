@@ -184,46 +184,58 @@ const Navbar = () => {
       {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20, x: "-50%" }}
-            animate={{ opacity: 1, y: 0, x: "-50%" }}
-            exit={{ opacity: 0, y: -20, x: "-50%" }}
-            transition={{ duration: 0.3 }}
-            className="mobile-drawer"
-          >
-            <div className="container mobile-drawer-container">
-              <nav className="mobile-nav-links">
-                {navLinks.map((link, idx) => (
-                  <motion.div
-                    key={link.path}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.05 }}
-                  >
-                    <NavLink
-                      to={link.path}
-                      onClick={() => setIsOpen(false)}
-                      className={({ isActive }) =>
-                        isActive ? "mobile-nav-link active" : "mobile-nav-link"
-                      }
+          <>
+            {/* Backdrop Overlay */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="mobile-drawer-overlay"
+              onClick={() => setIsOpen(false)}
+            />
+
+            <motion.div
+              initial={{ opacity: 0, y: -20, x: "-50%" }}
+              animate={{ opacity: 1, y: 0, x: "-50%" }}
+              exit={{ opacity: 0, y: -20, x: "-50%" }}
+              transition={{ duration: 0.3 }}
+              className="mobile-drawer"
+            >
+              <div className="container mobile-drawer-container">
+                <nav className="mobile-nav-links">
+                  {navLinks.map((link, idx) => (
+                    <motion.div
+                      key={link.path}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: idx * 0.05 }}
                     >
-                      {link.label}
-                      <ChevronRight size={16} className="mobile-chevron" />
-                    </NavLink>
-                  </motion.div>
-                ))}
-              </nav>
-              <div className="mobile-drawer-actions">
-                <Link
-                  to="/contact"
-                  className="btn btn-primary w-full text-center"
-                  onClick={() => setIsOpen(false)}
-                >
-                  Get Free Site Survey
-                </Link>
+                      <NavLink
+                        to={link.path}
+                        onClick={() => setIsOpen(false)}
+                        className={({ isActive }) =>
+                          isActive ? "mobile-nav-link active" : "mobile-nav-link"
+                        }
+                      >
+                        {link.label}
+                        <ChevronRight size={16} className="mobile-chevron" />
+                      </NavLink>
+                    </motion.div>
+                  ))}
+                </nav>
+                <div className="mobile-drawer-actions">
+                  <Link
+                    to="/contact"
+                    className="btn btn-primary w-full text-center"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    Get Free Site Survey
+                  </Link>
+                </div>
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </>
