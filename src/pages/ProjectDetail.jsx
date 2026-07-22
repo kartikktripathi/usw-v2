@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
-import { useParams, Link, useNavigate } from "react-router-dom";
-import { ArrowLeft, Briefcase, Award, CheckCircle2, ShieldAlert, Sparkles, Building2, MapPin, Calendar, HelpCircle } from "lucide-react";
+import { useParams, Link } from "react-router-dom";
+import { ArrowLeft, Award, CheckCircle2, ShieldAlert, Sparkles, Building2 } from "lucide-react";
 import PageHero from "../components/PageHero";
 import CTASection from "../components/CTASection";
 import { useData } from "../lib/DataContext";
@@ -26,7 +26,6 @@ const LoadingSpinner = () => (
 
 const ProjectDetail = () => {
   const { id } = useParams();
-  const navigate = useNavigate();
   const { projects, loading } = useData();
 
   // Scroll to top on mount

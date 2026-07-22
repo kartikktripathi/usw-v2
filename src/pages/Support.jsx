@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { HelpCircle, ChevronDown, Wrench, ShieldCheck, FileText, PhoneCall, Headphones } from "lucide-react";
+import { ChevronDown, Wrench, ShieldCheck, FileText, PhoneCall, Headphones } from "lucide-react";
 import PageHero from "../components/PageHero";
 import SectionTitle from "../components/SectionTitle";
 import CTASection from "../components/CTASection";

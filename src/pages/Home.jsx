@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Shield, ShieldAlert, Cpu, Camera, Lock, Volume2, ArrowRight, CheckCircle, Award, Users, Settings, PhoneCall, HelpCircle, HardDrive } from "lucide-react";
+import { Shield, ShieldAlert, Cpu, Camera, Lock, Volume2, ArrowRight, Award, Users, Settings, PhoneCall, HelpCircle, HardDrive } from "lucide-react";
 import SectionTitle from "../components/SectionTitle";
 import StatsSection from "../components/StatsSection";
 import ProductCard from "../components/ProductCard";
@@ -33,10 +33,6 @@ const LoadingSpinner = () => (
 );
 
 const Home = () => {
-  const handleRequestDemo = () => {
-    console.log("Integrate later");
-  };
-
   const { products, services, projects, loading } = useData();
 
   // Previews: take the first few from our data files

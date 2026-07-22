@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Target, Eye, ShieldCheck, Zap, Heart, Award, ArrowUpRight, FileText } from "lucide-react";
+import { Target, Eye, ShieldCheck, Zap, Heart, Award, FileText } from "lucide-react";
 import PageHero from "../components/PageHero";
 import SectionTitle from "../components/SectionTitle";
 import StatsSection from "../components/StatsSection";

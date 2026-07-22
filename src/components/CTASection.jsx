@@ -1,13 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { ShieldCheck } from "lucide-react";
 import "./components.css";
 
 const CTASection = () => {
-  const handleRequestDemo = () => {
-    console.log("Integrate later");
-  };
 
   return (
     <section className="cta-section dark-section section-padding-large">

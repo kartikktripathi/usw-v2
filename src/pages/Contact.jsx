@@ -1,5 +1,5 @@
 import React from "react";
-import { Phone, Mail, MapPin, Clock, Navigation } from "lucide-react";
+import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import PageHero from "../components/PageHero";
 import SectionTitle from "../components/SectionTitle";
 import ContactForm from "../components/ContactForm";

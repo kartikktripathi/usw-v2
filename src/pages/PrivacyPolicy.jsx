@@ -6,13 +6,10 @@ import {
   CheckCircle2, 
   Scale, 
   AlertTriangle, 
-  Info, 
   MapPin, 
   Phone, 
   Mail, 
   FileText, 
-  Eye, 
-  ShieldAlert, 
   Layers, 
   Clock, 
   UserCheck 

@@ -6,10 +6,6 @@ import "./components.css";
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
-  const handleRequestDemo = () => {
-    console.log("Integrate later");
-  };
-
   return (
     <footer className="footer dark-section">
       <div className="container footer-grid">

@@ -10,11 +10,7 @@ const ProductCard = ({ id, title, category, description, features = [], imageLab
   const IconComponent = Icons[iconName] || Icons.Cpu;
 
   const imgPath = product_img;
-  console.log(imgPath)
-
-  const handleImgError = () => {
-    setExtIndex(prev => prev + 1);
-  };
+  console.log(imgPath);
 
   return (
     <motion.div
@@ -35,7 +31,6 @@ const ProductCard = ({ id, title, category, description, features = [], imageLab
           <img 
             src={imgPath} 
             alt={title} 
-            onError={handleImgError} 
             style={{ width: "100%", height: "100%", objectFit: "contain", display: "block", padding: "8px" }}
           />
         ) : (

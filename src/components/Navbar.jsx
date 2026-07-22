@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { motion, AnimatePresence, animate } from "framer-motion";
-import { Menu, X, Shield, ChevronRight } from "lucide-react";
+import { Menu, X, ChevronRight } from "lucide-react";
 import "./components.css";
 
 const Navbar = () => {
@@ -10,7 +10,6 @@ const Navbar = () => {
   const location = useLocation();
 
   const [activeIndex, setActiveIndex] = useState(0);
-  const [hoverX, setHoverX] = useState(null);
   
   const navRef = useRef(null);
   const spotlightX = useRef(0);
@@ -70,14 +69,12 @@ const Navbar = () => {
     const handleMouseMove = (e) => {
       const rect = nav.getBoundingClientRect();
       const x = e.clientX - rect.left;
-      setHoverX(x);
       spotlightX.current = x;
       nav.style.setProperty("--spotlight-x", `${x}px`);
       nav.style.setProperty("--hover-opacity", "1");
     };
 
     const handleMouseLeave = () => {
-      setHoverX(null);
       nav.style.setProperty("--hover-opacity", "0");
       
       const activeItem = nav.querySelector(`[data-index="${activeIndex}"]`);
@@ -133,10 +130,6 @@ const Navbar = () => {
 
     return () => clearTimeout(timer);
   }, [activeIndex]);
-
-  const handleRequestDemo = () => {
-    console.log("Integrate later");
-  };
 
   return (
     <>
