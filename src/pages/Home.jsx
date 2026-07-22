@@ -10,21 +10,39 @@ import ProjectCard from "../components/ProjectCard";
 import CTASection from "../components/CTASection";
 import LogoSlider from "../components/LogoSlider";
 import HeroSlider from "../components/HeroSlider";
-import { productsData } from "../data/productsData";
-import { servicesData } from "../data/servicesData";
-import { projectsData } from "../data/projectsData";
 import { clientsData } from "../data/clientsData";
+import { useData } from "../lib/DataContext";
 import "./pages.css";
+
+const LoadingSpinner = () => (
+  <div style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "200px", width: "100%" }}>
+    <div style={{
+      width: "40px",
+      height: "40px",
+      border: "3px solid rgba(6, 182, 212, 0.1)",
+      borderTopColor: "var(--accent-cyan)",
+      borderRadius: "50%",
+      animation: "spin-home 1s linear infinite"
+    }} />
+    <style>{`
+      @keyframes spin-home {
+        to { transform: rotate(360deg); }
+      }
+    `}</style>
+  </div>
+);
 
 const Home = () => {
   const handleRequestDemo = () => {
     console.log("Integrate later");
   };
 
+  const { products, services, projects, loading } = useData();
+
   // Previews: take the first few from our data files
-  const featuredProducts = productsData.slice(0, 6);
-  const featuredServices = servicesData.slice(0, 6);
-  const featuredProjects = projectsData.slice(0, 3);
+  const featuredProducts = products.slice(0, 6);
+  const featuredServices = services.slice(0, 6);
+  const featuredProjects = projects.slice(0, 3);
 
   const coreSpecialties = [
     { title: "Integrated Security", icon: Shield, desc: "Unified systems combining access barriers, alarms, and visitor screening." },
@@ -209,11 +227,15 @@ const Home = () => {
             </Link>
           </div>
 
-          <div className="card-grid-3">
-            {featuredProducts.map((product) => (
-              <ProductCard key={product.id} {...product} />
-            ))}
-          </div>
+          {loading ? (
+            <LoadingSpinner />
+          ) : (
+            <div className="card-grid-3">
+              {featuredProducts.map((product) => (
+                <ProductCard key={product.id} {...product} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -233,11 +255,15 @@ const Home = () => {
             </Link>
           </div>
 
-          <div className="card-grid-3">
-            {featuredServices.map((service) => (
-              <ServiceCard key={service.id} {...service} />
-            ))}
-          </div>
+          {loading ? (
+            <LoadingSpinner />
+          ) : (
+            <div className="card-grid-3">
+              {featuredServices.map((service) => (
+                <ServiceCard key={service.id} {...service} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -296,11 +322,15 @@ const Home = () => {
             </Link>
           </div>
 
-          <div className="projects-list">
-            {featuredProjects.map((project) => (
-              <ProjectCard key={project.id} {...project} />
-            ))}
-          </div>
+          {loading ? (
+            <LoadingSpinner />
+          ) : (
+            <div className="projects-list">
+              {featuredProjects.map((project) => (
+                <ProjectCard key={project.id} {...project} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

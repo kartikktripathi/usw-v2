@@ -1,8 +1,5 @@
 import { aboutCertificatesData } from "../data/aboutCertificates";
 import { clientsData } from "../data/clientsData";
-import { productsData } from "../data/productsData";
-import { projectsData } from "../data/projectsData";
-import { servicesData } from "../data/servicesData";
 import { brandPartnersData } from "../data/aboutBrands";
 
 // General company metadata that isn't in separate files
@@ -80,9 +77,12 @@ const companyInfo = {
 /**
  * Compiles a context-aware system prompt by matching user keywords to minimize token consumption.
  * @param {Array} chatHistory - The array of recent user/bot messages.
+ * @param {Array} productsData - Dynamically loaded products array.
+ * @param {Array} projectsData - Dynamically loaded projects array.
+ * @param {Array} servicesData - Dynamically loaded services array.
  * @returns {string} The formatted system prompt with matching context.
  */
-export function getChatbotSystemPrompt(chatHistory = []) {
+export function getChatbotSystemPrompt(chatHistory = [], productsData = [], projectsData = [], servicesData = []) {
   // Extract user messages
   const userMessages = chatHistory.filter(msg => msg.role === "user");
   // Look at the latest 2 user queries to catch switch queries

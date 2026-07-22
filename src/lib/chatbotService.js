@@ -5,7 +5,7 @@ import { getChatbotSystemPrompt } from "./chatbotContext";
  * @param {Array} chatHistory - Array of previous chat messages: [{ role: 'user' | 'assistant', content: string }]
  * @returns {Promise<Object>} The message object from the model, or an error/fallback message.
  */
-export async function askUni(chatHistory) {
+export async function askUni(chatHistory, productsData = [], projectsData = [], servicesData = []) {
   // Vite exposes environment variables prefixed with VITE_ to the client bundle
   const apiKey = import.meta.env.VITE_HF_TOKEN;
 
@@ -21,7 +21,7 @@ export async function askUni(chatHistory) {
   const cappedHistory = chatHistory.slice(-6);
 
   // Compile prompt context dynamically based on matching keywords in recent history
-  const systemPrompt = getChatbotSystemPrompt(cappedHistory);
+  const systemPrompt = getChatbotSystemPrompt(cappedHistory, productsData, projectsData, servicesData);
 
   // Combine system prompt with capped conversation history
   const messages = [

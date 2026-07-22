@@ -4,14 +4,14 @@ import { motion } from "framer-motion";
 import { Briefcase, Network, Award } from "lucide-react";
 import "./components.css";
 
-const ProjectCard = ({ id, name, industry, category, challenge, solution, outcome, imageLabel, clientProfile }) => {
+const ProjectCard = ({ id, name, industry, category, challenge, solution, outcome, imageLabel, clientProfile, project_img }) => {
   // Sequentially check multiple extensions to support any format without manual conversions
   const extensions = ["png", "jpg", "webp", "jpeg"];
   const [extIndex, setExtIndex] = useState(0);
 
-  const imgPath = extIndex < extensions.length 
+  const imgPath = project_img || (extIndex < extensions.length 
     ? `/projects/${id}.${extensions[extIndex]}`
-    : null;
+    : null);
 
   const handleImgError = () => {
     setExtIndex(prev => prev + 1);

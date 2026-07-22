@@ -7,11 +7,29 @@ import SectionTitle from "../components/SectionTitle";
 import ServiceCard from "../components/ServiceCard";
 import ProductCard from "../components/ProductCard";
 import CTASection from "../components/CTASection";
-import { servicesData } from "../data/servicesData";
-import { productsData } from "../data/productsData";
+import { useData } from "../lib/DataContext";
 import "./pages.css";
 
+const LoadingSpinner = () => (
+  <div style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "200px", width: "100%" }}>
+    <div style={{
+      width: "40px",
+      height: "40px",
+      border: "3px solid rgba(6, 182, 212, 0.1)",
+      borderTopColor: "var(--accent-cyan)",
+      borderRadius: "50%",
+      animation: "spin-services 1s linear infinite"
+    }} />
+    <style>{`
+      @keyframes spin-services {
+        to { transform: rotate(360deg); }
+      }
+    `}</style>
+  </div>
+);
+
 const ServicesProducts = () => {
+  const { products, services, loading } = useData();
   const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
 
@@ -40,13 +58,13 @@ const ServicesProducts = () => {
 
   // Get unique categories for filters
   const categories = useMemo(() => {
-    const allCats = productsData.map((prod) => prod.category);
+    const allCats = products.map((prod) => prod.category);
     return ["All", ...new Set(allCats)];
-  }, []);
+  }, [products]);
 
   // Filter & Search Logic
   const filteredProducts = useMemo(() => {
-    return productsData.filter((product) => {
+    return products.filter((product) => {
       const matchesCategory =
         selectedCategory === "All" || product.category === selectedCategory;
       const matchesSearch =
@@ -56,7 +74,7 @@ const ServicesProducts = () => {
 
       return matchesCategory && matchesSearch;
     });
-  }, [searchQuery, selectedCategory]);
+  }, [products, searchQuery, selectedCategory]);
 
   return (
     <div className="services-products-page">
@@ -76,11 +94,15 @@ const ServicesProducts = () => {
             subtitle="We design clean, robust communication links and smart systems. Sourced, verified, and certified to meet high corporate and industrial demands."
           />
 
-          <div className="card-grid">
-            {servicesData.map((service) => (
-              <ServiceCard key={service.id} {...service} />
-            ))}
-          </div>
+          {loading ? (
+            <LoadingSpinner />
+          ) : (
+            <div className="card-grid">
+              {services.map((service) => (
+                <ServiceCard key={service.id} {...service} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
@@ -132,52 +154,56 @@ const ServicesProducts = () => {
           </div>
 
           {/* Grid layout */}
-          <AnimatePresence mode="popLayout">
-            {filteredProducts.length > 0 ? (
-              <motion.div 
-                layout
-                className="card-grid"
-              >
-                {filteredProducts.map((product) => (
-                  <motion.div
-                    layout
-                    key={product.id}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                  >
-                    <ProductCard {...product} />
-                  </motion.div>
-                ))}
-              </motion.div>
-            ) : (
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                className="empty-search-results"
-              >
-                <Info className="empty-icon" size={48} />
-                <h3>No Products Found</h3>
-                <p>
-                  We couldn't find any security hardware matching your current search parameters. Try adjusting your category filter or keyword input.
-                </p>
-                <button
-                  onClick={() => {
-                    setSearchQuery("");
-                    setSelectedCategory("All");
-                    searchParams.delete("category");
-                    setSearchParams(searchParams, { replace: true, preventScrollReset: true });
-                  }}
-                  className="btn btn-secondary btn-sm"
-                  style={{ marginTop: "16px" }}
+          {loading ? (
+            <LoadingSpinner />
+          ) : (
+            <AnimatePresence mode="popLayout">
+              {filteredProducts.length > 0 ? (
+                <motion.div 
+                  layout
+                  className="card-grid"
                 >
-                  Reset All Filters
-                </button>
-              </motion.div>
-            )}
-          </AnimatePresence>
+                  {filteredProducts.map((product) => (
+                    <motion.div
+                      layout
+                      key={product.id}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      <ProductCard {...product} />
+                    </motion.div>
+                  ))}
+                </motion.div>
+              ) : (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0 }}
+                  className="empty-search-results"
+                >
+                  <Info className="empty-icon" size={48} />
+                  <h3>No Products Found</h3>
+                  <p>
+                    We couldn't find any security hardware matching your current search parameters. Try adjusting your category filter or keyword input.
+                  </p>
+                  <button
+                    onClick={() => {
+                      setSearchQuery("");
+                      setSelectedCategory("All");
+                      searchParams.delete("category");
+                      setSearchParams(searchParams, { replace: true, preventScrollReset: true });
+                    }}
+                    className="btn btn-secondary btn-sm"
+                    style={{ marginTop: "16px" }}
+                  >
+                    Reset All Filters
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          )}
         </div>
       </section>
 

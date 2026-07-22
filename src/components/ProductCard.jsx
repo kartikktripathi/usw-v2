@@ -5,17 +5,12 @@ import * as Icons from "lucide-react";
 import { ShieldCheck, ArrowRight } from "lucide-react";
 import "./components.css";
 
-const ProductCard = ({ id, title, category, description, features = [], imageLabel, iconName }) => {
+const ProductCard = ({ id, title, category, description, features = [], imageLabel, iconName, product_img }) => {
   // Dynamically resolve icon from lucide-react
   const IconComponent = Icons[iconName] || Icons.Cpu;
 
-  // Sequentially check multiple extensions to support any format without manual conversions
-  const extensions = ["png", "jpg", "webp", "jpeg"];
-  const [extIndex, setExtIndex] = useState(0);
-
-  const imgPath = extIndex < extensions.length 
-    ? `/products/${id}.${extensions[extIndex]}`
-    : null;
+  const imgPath = product_img;
+  console.log(imgPath)
 
   const handleImgError = () => {
     setExtIndex(prev => prev + 1);

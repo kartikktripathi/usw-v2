@@ -3,20 +3,56 @@ import { useParams, Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, Briefcase, Award, CheckCircle2, ShieldAlert, Sparkles, Building2, MapPin, Calendar, HelpCircle } from "lucide-react";
 import PageHero from "../components/PageHero";
 import CTASection from "../components/CTASection";
-import { projectsData } from "../data/projectsData";
+import { useData } from "../lib/DataContext";
 import "./pages.css";
+
+const LoadingSpinner = () => (
+  <div style={{ display: "flex", justifyContent: "center", alignItems: "center", minHeight: "200px", width: "100%", padding: "100px 0" }}>
+    <div style={{
+      width: "40px",
+      height: "40px",
+      border: "3px solid rgba(6, 182, 212, 0.1)",
+      borderTopColor: "var(--accent-cyan)",
+      borderRadius: "50%",
+      animation: "spin-detail 1s linear infinite"
+    }} />
+    <style>{`
+      @keyframes spin-detail {
+        to { transform: rotate(360deg); }
+      }
+    `}</style>
+  </div>
+);
 
 const ProjectDetail = () => {
   const { id } = useParams();
   const navigate = useNavigate();
-
-  // Find the project matching the URL id
-  const project = projectsData.find((p) => p.id === id);
+  const { projects, loading } = useData();
 
   // Scroll to top on mount
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
+
+  if (loading) {
+    return (
+      <div className="project-detail-page bg-light" style={{ minHeight: "100vh" }}>
+        <PageHero
+          title="Loading Case Study..."
+          subtitle="Fetching latest system integration details from the cloud."
+          breadcrumbs={[
+            { label: "Projects", link: "/projects" },
+            { label: "Loading", active: true }
+          ]}
+        />
+        <LoadingSpinner />
+        <CTASection />
+      </div>
+    );
+  }
+
+  // Find the project matching the URL id
+  const project = projects.find((p) => p.id === id);
 
   // If the project doesn't exist, redirect or show message
   if (!project) {

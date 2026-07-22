@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageSquare, X, Send, Bot, RefreshCw, ChevronDown, Sparkles } from "lucide-react";
 import { askUni } from "../lib/chatbotService";
+import { useData } from "../lib/DataContext";
 
 // Helper to render basic markdown and links safely
 const renderMessageContent = (content) => {
@@ -59,6 +60,7 @@ const QUICK_QUESTIONS = [
 ];
 
 const Chatbot = () => {
+  const { products, projects, services } = useData();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
     {
@@ -106,7 +108,7 @@ const Chatbot = () => {
     // Call service layer for response (omitting initial assistant greeting from history to save token context)
     const historyForApi = newMessages.filter(msg => msg.content !== messages[0].content);
     
-    const botResponse = await askUni(historyForApi);
+    const botResponse = await askUni(historyForApi, products, projects, services);
 
     setMessages(prev => [...prev, botResponse]);
     setIsLoading(false);
