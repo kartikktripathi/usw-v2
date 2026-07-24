@@ -1,14 +1,6 @@
 {
   "rewrites": [
     {
-      "source": "/admin",
-      "destination": "https://uswadmin.vercel.app/"
-    },
-    {
-      "source": "/admin/:path*",
-      "destination": "https://uswadmin.vercel.app/:path*"
-    },
-    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
