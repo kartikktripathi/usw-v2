@@ -10,7 +10,12 @@ export default defineConfig({
       configureServer(server) {
         server.middlewares.use((req, res, next) => {
           const url = req.url.split('?')[0];
-          if (url === '/admin' || url === '/admin/') {
+          if (url === '/admin') {
+            res.writeHead(301, { Location: '/admin/' });
+            res.end();
+            return;
+          }
+          if (url === '/admin/') {
             req.url = '/admin/index.html';
           }
           next();
