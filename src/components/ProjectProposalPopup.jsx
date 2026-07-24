@@ -108,6 +108,7 @@ const ProjectProposalPopup = () => {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           className="vengeance-overlay"
+          data-lenis-prevent
         >
           <div className="vengeance-modal-container">
             {/* Background glowing effects inspired by Vengeance UI */}
@@ -120,6 +121,7 @@ const ProjectProposalPopup = () => {
               exit={{ scale: 0.95, y: 20, opacity: 0 }}
               transition={{ type: "spring", stiffness: 300, damping: 30 }}
               className="vengeance-modal"
+              data-lenis-prevent
             >
               <button
                 onClick={handleClose}

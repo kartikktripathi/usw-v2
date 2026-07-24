@@ -1941,17 +1941,96 @@
 }
 
 @media (max-width: 640px) {
-  .vengeance-form-row {
-    flex-direction: column;
-    gap: 16px;
+  .vengeance-modal {
+    max-height: 85dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+  }
+
+  .vengeance-modal::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .vengeance-modal::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .vengeance-modal::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+  }
+
+  .vengeance-close-btn {
+    top: 12px;
+    right: 12px;
+    width: 28px;
+    height: 28px;
   }
 
   .vengeance-modal-header {
-    padding: 24px 24px 16px;
+    padding: 20px 20px 10px;
+  }
+
+  .vengeance-modal-header h2 {
+    font-size: 1.25rem;
+    margin-bottom: 4px;
+  }
+
+  .vengeance-modal-header p {
+    font-size: 0.8rem;
+    line-height: 1.4;
   }
 
   .vengeance-modal-body {
-    padding: 16px 24px 24px;
+    padding: 12px 20px 20px;
+  }
+
+  .vengeance-form {
+    gap: 10px;
+  }
+
+  .vengeance-form-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .vengeance-input {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    border-radius: 8px;
+  }
+
+  .vengeance-textarea {
+    min-height: 55px;
+  }
+
+  .vengeance-submit-btn {
+    padding: 10px;
+    font-size: 0.9rem;
+    margin-top: 4px;
+    border-radius: 8px;
+  }
+
+  .vengeance-contact-links {
+    margin-top: 10px;
+    padding-top: 10px;
+    gap: 8px;
+  }
+
+  .contact-links-text {
+    font-size: 0.75rem;
+  }
+
+  .contact-links-buttons {
+    gap: 8px;
+  }
+
+  .vengeance-contact-btn {
+    padding: 8px 12px;
+    font-size: 0.82rem;
+    border-radius: 6px;
   }
 }
 
