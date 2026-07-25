@@ -25,16 +25,15 @@ const ProductCard = ({ id, title, category, description, features = [], imageLab
         <span className="badge badge-primary">{category}</span>
       </div>
 
-      {/* Image Container with Fallback Render (objectFit: contain with white bg to fit full image) */}
-      <div className="product-card-image" style={{ position: "relative", height: "200px", overflow: "hidden", borderRadius: "0", border: "none", background: "#ffffff" }}>
+      {/* Image Container with Fallback Render */}
+      <div className="product-card-image">
         {imgPath ? (
           <img 
             src={imgPath} 
             alt={title} 
-            style={{ width: "100%", height: "100%", objectFit: "contain", display: "block", padding: "8px" }}
           />
         ) : (
-          <div className="image-placeholder" style={{ height: "100%", width: "100%", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", background: "var(--bg-light)" }}>
+          <div className="image-placeholder product-placeholder">
             <div className="image-placeholder-glow"></div>
             <ShieldCheck className="placeholder-icon-outline" size={40} />
             <span className="image-placeholder-label">{imageLabel || "Product Image"}</span>
