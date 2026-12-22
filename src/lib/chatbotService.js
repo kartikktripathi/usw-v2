@@ -7,10 +7,10 @@ import { getChatbotSystemPrompt } from "./chatbotContext";
  */
 export async function askUni(chatHistory, productsData = [], projectsData = [], servicesData = []) {
   // Vite exposes environment variables prefixed with VITE_ to the client bundle
-  const apiKey = import.meta.env.VITE_HF_TOKEN;
+  const apiKey = import.meta.env.HF_TOKEN;
 
   if (!apiKey) {
-    console.error("VITE_HF_TOKEN environment variable is not defined.");
+    console.error("HF_TOKEN environment variable is not defined.");
     return {
       role: "assistant",
       content: "I'm sorry, I am currently experiencing configuration issues. Please contact our office at +91 79820 63116 for direct support."
