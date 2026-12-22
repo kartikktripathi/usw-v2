@@ -1,22 +1,11 @@
 import { getChatbotSystemPrompt } from "./chatbotContext";
 
 /**
- * Call Hugging Face Router endpoint to get a chat completion using Meta-Llama.
+ * Call backend /api/chat proxy (backed by Groq) to get a chat completion using Llama 3.1.
  * @param {Array} chatHistory - Array of previous chat messages: [{ role: 'user' | 'assistant', content: string }]
  * @returns {Promise<Object>} The message object from the model, or an error/fallback message.
  */
 export async function askUni(chatHistory, productsData = [], projectsData = [], servicesData = []) {
-  // Vite exposes environment variables prefixed with VITE_ to the client bundle
-  const apiKey = import.meta.env.HF_TOKEN;
-
-  if (!apiKey) {
-    console.error("HF_TOKEN environment variable is not defined.");
-    return {
-      role: "assistant",
-      content: "I'm sorry, I am currently experiencing configuration issues. Please contact our office at +91 79820 63116 for direct support."
-    };
-  }
-
   // Cap history to the last 6 messages (3 back-and-forth turns) to save tokens
   const cappedHistory = chatHistory.slice(-6);
 
@@ -30,14 +19,13 @@ export async function askUni(chatHistory, productsData = [], projectsData = [], 
   ];
 
   try {
-    const response = await fetch("https://router.huggingface.co/v1/chat/completions", {
+    const response = await fetch("/api/chat", {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
-        "Authorization": `Bearer ${apiKey}`
+        "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        model: "meta-llama/Llama-3.1-8B-Instruct:novita",
+        model: "qwen/qwen3.8-27b",
         messages: messages,
         temperature: 0.6,
         max_tokens: 1000
@@ -46,7 +34,7 @@ export async function askUni(chatHistory, productsData = [], projectsData = [], 
 
     if (!response.ok) {
       const errorText = await response.text();
-      console.error("Hugging Face API Error:", response.status, errorText);
+      console.error("Chat API Error:", response.status, errorText);
       throw new Error(`HTTP ${response.status}: ${errorText}`);
     }
 
@@ -55,10 +43,10 @@ export async function askUni(chatHistory, productsData = [], projectsData = [], 
     if (result && result.choices && result.choices[0] && result.choices[0].message) {
       return result.choices[0].message;
     } else {
-      throw new Error("Invalid response format from Hugging Face endpoint.");
+      throw new Error("Invalid response format from chat endpoint.");
     }
   } catch (error) {
-    console.error("Failed to fetch chat completion from Hugging Face:", error);
+    console.error("Failed to fetch chat completion:", error);
     return {
       role: "assistant",
       content: "I apologize, but I am having trouble connecting to my service at the moment. Please try sending your message again, or reach out to us directly at info@unisoftworld.co.in or connect with us through WhatsApp or a Call/Text at +91 79820 63116."

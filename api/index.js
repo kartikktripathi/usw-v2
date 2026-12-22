@@ -4,6 +4,7 @@ const path = require('path');
 require('dotenv').config();
 
 const authRouter = require('./routes/auth');
+const chatRouter = require('./routes/chat');
 const productsRouter = require('./routes/products');
 const projectsRouter = require('./routes/projects');
 const servicesRouter = require('./routes/services');
@@ -19,6 +20,7 @@ app.use(express.static(path.join(__dirname, '../public')));
 
 // Routes
 app.use('/api/auth', authRouter);
+app.use('/api/chat', chatRouter);
 app.use('/api/products', productsRouter);
 app.use('/api/projects', projectsRouter);
 app.use('/api/services', servicesRouter);
