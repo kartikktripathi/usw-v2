@@ -13,31 +13,12 @@ export const DataProvider = ({ children }) => {
     let isMounted = true;
 
     const fetchData = async () => {
-      const url = import.meta.env.VITE_SUPABASE_URL;
-      const key = import.meta.env.VITE_SUPABASE_KEY;
-
-      if (!url || !key) {
-        const errorMsg = "Supabase configuration (VITE_SUPABASE_URL or VITE_SUPABASE_KEY) is missing.";
-        console.error(errorMsg);
-        if (isMounted) {
-          setError(errorMsg);
-          setLoading(false);
-        }
-        return;
-      }
-
       try {
-        const headers = {
-          "apikey": key,
-          "Authorization": `Bearer ${key}`,
-          "Content-Type": "application/json"
-        };
-
-        // Fetch products, projects, services in parallel
+        // Fetch products, projects, services in parallel from backend API
         const [prodRes, projRes, servRes] = await Promise.all([
-          fetch(`${url}/products`, { headers }),
-          fetch(`${url}/projects`, { headers }),
-          fetch(`${url}/services`, { headers })
+          fetch("/api/products"),
+          fetch("/api/projects"),
+          fetch("/api/services")
         ]);
 
         if (!prodRes.ok) throw new Error(`Failed to fetch products: ${prodRes.statusText}`);

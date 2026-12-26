@@ -1,7 +1,7 @@
 const { createClient } = require('@supabase/supabase-js');
 require('dotenv').config();
 
-let supabaseUrl = process.env.VITE_SUPABASE_URL;
+let supabaseUrl = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
 
 // Sanitize URL by removing /rest/v1/ or /rest/v1 suffix if present
 if (supabaseUrl) {
@@ -12,10 +12,10 @@ if (supabaseUrl) {
   }
 }
 
-const supabaseKey = process.env.VITE_SUPABASE_KEY;
+const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.VITE_SUPABASE_KEY;
 
 if (!supabaseUrl || !supabaseKey) {
-  console.warn('Warning: VITE_SUPABASE_URL or VITE_SUPABASE_KEY is missing from environment variables.');
+  console.warn('Warning: SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY is missing from environment variables.');
 }
 
 const supabase = createClient(
