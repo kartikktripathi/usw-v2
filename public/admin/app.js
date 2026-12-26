@@ -95,10 +95,15 @@ const el = {
 function showToast(message, type = 'success') {
   const toast = document.createElement('div');
   toast.className = `toast toast-${type}`;
-  toast.innerHTML = `
-    <i data-lucide="${type === 'success' ? 'check-circle' : 'alert-circle'}"></i>
-    <span>${message}</span>
-  `;
+
+  const icon = document.createElement('i');
+  icon.setAttribute('data-lucide', type === 'success' ? 'check-circle' : 'alert-circle');
+
+  const span = document.createElement('span');
+  span.textContent = message;
+
+  toast.appendChild(icon);
+  toast.appendChild(span);
   el.toastContainer.appendChild(toast);
   lucide.createIcons();
   
@@ -285,54 +290,107 @@ function renderTable(items) {
   // Render table body
   items.forEach(item => {
     const tr = document.createElement('tr');
-    
+
     if (state.activeTab === 'products') {
-      const imgUrl = item.product_img ? item.product_img : 'https://placehold.co/40x40?text=No+Img';
-      tr.innerHTML = `
-        <td><span class="badge badge-outline">${item.id}</span></td>
-        <td><img src="${imgUrl}" style="width: 36px; height: 36px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border-color);" onerror="this.src='https://placehold.co/40x40?text=Error'"></td>
-        <td style="font-weight: 500">${item.title}</td>
-        <td>${item.category}</td>
-        <td><code>${item.iconName || '-'}</code></td>
-        <td>${getActionsCell(item.id)}</td>
-      `;
+      tr.appendChild(createBadgeCell(item.id));
+      tr.appendChild(createImageCell(item.product_img));
+      tr.appendChild(createTextCell(item.title, { bold: true }));
+      tr.appendChild(createTextCell(item.category));
+      tr.appendChild(createTextCell(item.iconName || '-', { code: true }));
+      tr.appendChild(createActionsCell(item.id));
     } else if (state.activeTab === 'projects') {
-      const imgUrl = item.project_img ? item.project_img : 'https://placehold.co/40x40?text=No+Img';
-      tr.innerHTML = `
-        <td><span class="badge badge-outline">${item.id}</span></td>
-        <td><img src="${imgUrl}" style="width: 36px; height: 36px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border-color);" onerror="this.src='https://placehold.co/40x40?text=Error'"></td>
-        <td style="font-weight: 500">${item.name}</td>
-        <td>${item.industry}</td>
-        <td>${item.category}</td>
-        <td>${getActionsCell(item.id)}</td>
-      `;
+      tr.appendChild(createBadgeCell(item.id));
+      tr.appendChild(createImageCell(item.project_img));
+      tr.appendChild(createTextCell(item.name, { bold: true }));
+      tr.appendChild(createTextCell(item.industry));
+      tr.appendChild(createTextCell(item.category));
+      tr.appendChild(createActionsCell(item.id));
     } else if (state.activeTab === 'services') {
-      tr.innerHTML = `
-        <td><span class="badge badge-outline">${item.id}</span></td>
-        <td style="font-weight: 500">${item.title}</td>
-        <td><code>${item.ctaText || '-'}</code></td>
-        <td><code>${item.iconName || '-'}</code></td>
-        <td>${getActionsCell(item.id)}</td>
-      `;
+      tr.appendChild(createBadgeCell(item.id));
+      tr.appendChild(createTextCell(item.title, { bold: true }));
+      tr.appendChild(createTextCell(item.ctaText || '-', { code: true }));
+      tr.appendChild(createTextCell(item.iconName || '-', { code: true }));
+      tr.appendChild(createActionsCell(item.id));
     }
-    
+
     el.tableBody.appendChild(tr);
   });
-  
+
   lucide.createIcons();
 }
 
-function getActionsCell(id) {
-  return `
-    <div style="display: flex; gap: 8px;">
-      <button class="btn btn-icon-only btn-edit" onclick="openEditModal('${id}')">
-        <i data-lucide="edit-3"></i>
-      </button>
-      <button class="btn btn-icon-only btn-delete" onclick="handleDelete('${id}')">
-        <i data-lucide="trash-2"></i>
-      </button>
-    </div>
-  `;
+function getSafeImageUrl(url) {
+  const fallback = 'https://placehold.co/40x40?text=No+Img';
+  if (!url || typeof url !== 'string') return fallback;
+  const trimmed = url.trim();
+  if (trimmed.startsWith('/')) return trimmed;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? trimmed : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function createBadgeCell(value) {
+  const td = document.createElement('td');
+  const span = document.createElement('span');
+  span.className = 'badge badge-outline';
+  span.textContent = value ?? '';
+  td.appendChild(span);
+  return td;
+}
+
+function createImageCell(url) {
+  const td = document.createElement('td');
+  const img = document.createElement('img');
+  img.src = getSafeImageUrl(url);
+  img.style.cssText = 'width: 36px; height: 36px; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border-color);';
+  img.addEventListener('error', () => {
+    img.src = 'https://placehold.co/40x40?text=Error';
+  }, { once: true });
+  td.appendChild(img);
+  return td;
+}
+
+function createTextCell(value, { bold = false, code = false } = {}) {
+  const td = document.createElement('td');
+  if (bold) td.style.fontWeight = '500';
+  if (code) {
+    const codeEl = document.createElement('code');
+    codeEl.textContent = value ?? '';
+    td.appendChild(codeEl);
+  } else {
+    td.textContent = value ?? '';
+  }
+  return td;
+}
+
+function createActionsCell(id) {
+  const td = document.createElement('td');
+  const wrapper = document.createElement('div');
+  wrapper.style.cssText = 'display: flex; gap: 8px;';
+
+  const editBtn = document.createElement('button');
+  editBtn.className = 'btn btn-icon-only btn-edit';
+  editBtn.type = 'button';
+  editBtn.addEventListener('click', () => openEditModal(id));
+  const editIcon = document.createElement('i');
+  editIcon.setAttribute('data-lucide', 'edit-3');
+  editBtn.appendChild(editIcon);
+
+  const deleteBtn = document.createElement('button');
+  deleteBtn.className = 'btn btn-icon-only btn-delete';
+  deleteBtn.type = 'button';
+  deleteBtn.addEventListener('click', () => handleDelete(id));
+  const deleteIcon = document.createElement('i');
+  deleteIcon.setAttribute('data-lucide', 'trash-2');
+  deleteBtn.appendChild(deleteIcon);
+
+  wrapper.appendChild(editBtn);
+  wrapper.appendChild(deleteBtn);
+  td.appendChild(wrapper);
+  return td;
 }
 
 // --- Dynamic Form Construction ---
