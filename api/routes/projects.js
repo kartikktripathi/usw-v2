@@ -14,7 +14,8 @@ router.get('/', async (req, res) => {
     if (error) throw error;
     res.json(data);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Projects route error:', err);
+    res.status(500).json({ error: 'Internal server error' });
   }
 });
 
@@ -31,7 +32,8 @@ router.get('/:id', async (req, res) => {
     if (!data) return res.status(404).json({ error: 'Project not found' });
     res.json(data);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Projects route error:', err);
+    res.status(500).json({ error: 'Internal server error' });
   }
 });
 
@@ -56,7 +58,8 @@ router.post('/', authMiddleware, async (req, res) => {
     if (error) throw error;
     res.status(201).json(data[0]);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Projects route error:', err);
+    res.status(500).json({ error: 'Internal server error' });
   }
 });
 
@@ -83,7 +86,8 @@ router.put('/:id', authMiddleware, async (req, res) => {
     if (!data || data.length === 0) return res.status(404).json({ error: 'Project not found' });
     res.json(data[0]);
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Projects route error:', err);
+    res.status(500).json({ error: 'Internal server error' });
   }
 });
 
@@ -98,7 +102,8 @@ router.delete('/:id', authMiddleware, async (req, res) => {
     if (error) throw error;
     res.json({ message: 'Project deleted successfully' });
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    console.error('Projects route error:', err);
+    res.status(500).json({ error: 'Internal server error' });
   }
 });
 
