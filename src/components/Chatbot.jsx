@@ -4,11 +4,81 @@ import { MessageSquare, X, Send, Bot, RefreshCw, ChevronDown, Sparkles } from "l
 import { askUni } from "../lib/chatbotService";
 import { useData } from "../lib/DataContext";
 
+// Validate URL scheme to prevent javascript: / data: XSS in markdown links
+const getSafeLinkHref = (url) => {
+  if (!url) return null;
+  const trimmed = url.trim();
+  if (trimmed.startsWith("/")) return trimmed;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === "http:" || parsed.protocol === "https:" ? trimmed : null;
+  } catch {
+    return null;
+  }
+};
+
+// Render **bold**, *italic*, [text](url), and newlines as safe React elements
+const renderInlineMarkdown = (text) => {
+  if (!text) return null;
+  const tokenRegex = /(\*\*[^*]+\*\*|\*[^*]+\*|\[[^\]]+\]\([^)]+\)|\n)/g;
+  const nodes = [];
+  let lastIndex = 0;
+  let match;
+
+  while ((match = tokenRegex.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      nodes.push(text.slice(lastIndex, match.index));
+    }
+
+    const token = match[0];
+    const key = `tok-${match.index}`;
+
+    if (token === "\n") {
+      nodes.push(<br key={key} />);
+    } else if (token.startsWith("**") && token.endsWith("**")) {
+      nodes.push(<strong key={key}>{token.slice(2, -2)}</strong>);
+    } else if (token.startsWith("*") && token.endsWith("*")) {
+      nodes.push(<em key={key}>{token.slice(1, -1)}</em>);
+    } else if (token.startsWith("[")) {
+      const linkMatch = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+      if (linkMatch) {
+        const [, label, rawUrl] = linkMatch;
+        const safeHref = getSafeLinkHref(rawUrl);
+        if (safeHref) {
+          nodes.push(
+            <a
+              key={key}
+              href={safeHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="chat-link"
+            >
+              {label}
+            </a>
+          );
+        } else {
+          nodes.push(label);
+        }
+      } else {
+        nodes.push(token);
+      }
+    }
+
+    lastIndex = tokenRegex.lastIndex;
+  }
+
+  if (lastIndex < text.length) {
+    nodes.push(text.slice(lastIndex));
+  }
+
+  return nodes;
+};
+
 // Helper to render basic markdown and links safely
 const renderMessageContent = (content) => {
   // Split content into paragraphs
   const paragraphs = content.split("\n\n");
-  
+
   return paragraphs.map((para, pIdx) => {
     // Check if it's a bulleted list
     if (para.trim().startsWith("* ") || para.trim().startsWith("- ")) {
@@ -19,37 +89,22 @@ const renderMessageContent = (content) => {
             const cleanItem = item.replace(/^[\*\-]\s/, "").trim();
             if (!cleanItem) return null;
             return (
-              <li 
-                key={iIdx} 
-                className="chat-message-list-item"
-                dangerouslySetInnerHTML={{ __html: formatInlineMarkdown(cleanItem) }} 
-              />
+              <li key={iIdx} className="chat-message-list-item">
+                {renderInlineMarkdown(cleanItem)}
+              </li>
             );
           })}
         </ul>
       );
     }
-    
+
     // Otherwise render regular paragraph
     return (
-      <p 
-        key={pIdx} 
-        className="chat-message-paragraph"
-        dangerouslySetInnerHTML={{ __html: formatInlineMarkdown(para) }} 
-      />
+      <p key={pIdx} className="chat-message-paragraph">
+        {renderInlineMarkdown(para)}
+      </p>
     );
   });
-};
-
-// Formatter for bold text and standard markdown links
-const formatInlineMarkdown = (text) => {
-  if (!text) return "";
-  let formatted = text
-    .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") // **bold**
-    .replace(/\*(.*?)\*/g, "<em>$1</em>") // *italic*
-    .replace(/\[(.*?)\]\((.*?)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="chat-link">$1</a>') // [text](url)
-    .replace(/\n/g, "<br/>"); // internal newlines
-  return formatted;
 };
 
 const QUICK_QUESTIONS = [
