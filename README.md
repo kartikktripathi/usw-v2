@@ -1,4 +1,4 @@
-# USW — Unisoft World (`usw-v2`)
+# USW — UnisoftWorld (`usw-v2`)
 
 Web application for **Unisoft World** — a React + Vite frontend with an Express + Supabase backend, a Groq-powered AI chatbot, and a built-in admin dashboard deployed on Vercel.
 
